@@ -78,15 +78,19 @@ export const metadata: Metadata = {
 	icons: {
 		icon: [
 			{
-				url: "/assets/logo-cynthia.png",
-				sizes: "2048x2048",
+				url: "/favicon.ico",
+				sizes: "48x48",
+			},
+			{
+				url: "/icon-192.png",
+				sizes: "192x192",
 				type: "image/png",
 			},
 		],
 		apple: [
 			{
-				url: "/assets/logo-cynthia.png",
-				sizes: "2048x2048",
+				url: "/apple-icon.png",
+				sizes: "180x180",
 				type: "image/png",
 			},
 		],
@@ -161,6 +165,9 @@ export default function RootLayout({
 			className={`${playfair.variable} ${inter.variable} h-full antialiased`}
 		>
 			<head>
+				<link rel="icon" href="/favicon.ico" sizes="48x48" />
+				<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+				<link rel="apple-touch-icon" href="/apple-icon.png" sizes="180x180" />
 				<link rel="preload" as="image" href="/assets/images/left-image-effect.webp" fetchPriority="high" />
 				<link rel="preload" as="image" href="/assets/images/hero-right-image.webp" fetchPriority="high" media="(min-width: 768px)" />
 				<link rel="preload" as="image" href="/assets/images/hero-right-image-mobile.webp" fetchPriority="high" media="(max-width: 767px)" />
