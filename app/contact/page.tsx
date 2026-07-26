@@ -33,42 +33,27 @@ export const metadata: Metadata = {
   },
   keywords: [
     "Cynthia Cosmétique",
-    "institut beauté Douala",
-    "soin visage Douala",
-    "histoire Cynthia Cosmétique",
-    "fondatrice Cynthia",
-    "institut beauté Cameroun",
-    "soins peau Douala",
-    "microneedling Douala",
-    "beauté du regard Douala",
-    "expertise beauté",
+    "contact institut beauté Douala",
+    "prendre rendez-vous Douala",
+    "réservation soin visage Douala",
+    "contact Cynthia Cosmétique",
+    "institut beauté Douala Cameroun",
+    "téléphone institut beauté Douala",
+    "adresse Makepe Douala",
+    "soins peau Douala contact",
   ],
 };
 
-const aboutJsonLd = {
+const contactJsonLd = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   "@id": "https://cynthiacosmetique.com/contact",
-  name: "Contacter de Cynthia Cosmétique",
+  name: "Contact — Cynthia Cosmétique",
   description:
-    "Découvrez l'histoire, la mission et l'expertise de Cynthia Cosmétique — institut de beauté premium à Douala spécialisé en soins du visage, microneedling et beauté du regard.",
+    "Contactez Cynthia Cosmétique à Douala pour prendre rendez-vous ou obtenir un devis personnalisé.",
   url: "https://cynthiacosmetique.com/contact",
   mainEntity: {
-    "@type": "BeautySalon",
-    name: "Cynthia Cosmétique",
-    description:
-      "Soins experts du visage, microneedling, beauté du regard et accompagnement personnalisé à Douala.",
-    founder: { "@type": "Person", name: "Cynthia" },
-    areaServed: "Douala, Cameroun",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Makepe Cour Suprême (Domino Market)",
-      addressLocality: "Douala",
-      addressRegion: "Littoral",
-      addressCountry: "CM",
-    },
-    image: "/assets/logo-cynthia.png",
-    priceRange: "$$",
+    "@id": "https://cynthiacosmetique.com/#organisation",
   },
 };
 
@@ -113,6 +98,11 @@ export default function ContactPage() {
         <MapLocationSection />
       </main>
       <Footer />
+      <script
+        type="application/ld+json"
+        /* biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD */
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
     </>
   );
 }

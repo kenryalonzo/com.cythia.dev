@@ -38,15 +38,14 @@ export const metadata: Metadata = {
   },
   keywords: [
     "Cynthia Cosmétique",
-    "institut beauté Douala",
-    "soin visage Douala",
-    "histoire Cynthia Cosmétique",
-    "fondatrice Cynthia",
+    "histoire institut beauté Douala",
+    "fondatrice Cynthia Cosmétique",
+    "experte soins peau Douala",
     "institut beauté Cameroun",
-    "soins peau Douala",
+    "soins visage Douala",
     "microneedling Douala",
-    "beauté du regard Douala",
-    "expertise beauté",
+    "expertise beauté Douala",
+    "Cynthia fondatrice institut beauté",
   ],
 };
 
@@ -59,21 +58,7 @@ const aboutJsonLd = {
     "Découvrez l'histoire, la mission et l'expertise de Cynthia Cosmétique — institut de beauté premium à Douala spécialisé en soins du visage, microneedling et beauté du regard.",
   url: "https://cynthiacosmetique.com/a-propos",
   mainEntity: {
-    "@type": "BeautySalon",
-    name: "Cynthia Cosmétique",
-    description:
-      "Soins experts du visage, microneedling, beauté du regard et accompagnement personnalisé à Douala.",
-    founder: { "@type": "Person", name: "Cynthia" },
-    areaServed: "Douala, Cameroun",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Makepe Cour Suprême (Domino Market)",
-      addressLocality: "Douala",
-      addressRegion: "Littoral",
-      addressCountry: "CM",
-    },
-    image: "/assets/logo-cynthia.png",
-    priceRange: "$$",
+    "@id": "https://cynthiacosmetique.com/#organisation",
   },
 };
 

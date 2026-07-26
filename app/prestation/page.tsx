@@ -57,20 +57,19 @@ export const metadata: Metadata = {
 	alternates: {
 		canonical: "https://cynthiacosmetique.com/prestation",
 	},
-	keywords: [
-		"prestations beauté Douala",
-		"soins visage Douala",
-		"microneedling Douala",
-		"microblading Douala",
-		"extensions de cils Douala",
-		"beauté du regard",
-		"massage bien-être Douala",
-		"épilation Douala",
-		"formation beauté Douala",
-		"Cynthia Cosmétique",
-		"institut beauté Douala Cameroun",
-		"soins peau Douala",
-	],
+  keywords: [
+    "prestations beauté Douala",
+    "soins visage Douala",
+    "microneedling Douala",
+    "microblading Douala",
+    "extensions de cils Douala",
+    "massage bien-être Douala",
+    "épilation Douala",
+    "formation beauté Douala",
+    "Cynthia Cosmétique prestations",
+    "institut beauté Douala Cameroun",
+    "catalogue soins beauté Douala",
+  ],
 };
 
 const jsonLd = {

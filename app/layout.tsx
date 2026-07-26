@@ -99,7 +99,7 @@ export const metadata: Metadata = {
 	},
 };
 
-const jsonLd = {
+const globalJsonLd = {
 	"@context": "https://schema.org",
 	"@graph": [
 		{
@@ -116,7 +116,7 @@ const jsonLd = {
 			areaServed: "Douala, Cameroun",
 			address: {
 				"@type": "PostalAddress",
-				streetAddress: "Malepe Cour Suprême (Domino Market)",
+				streetAddress: "Makepe Cour Suprême (Domino Market)",
 				addressLocality: "Douala",
 				addressRegion: "Littoral",
 				addressCountry: "CM",
@@ -132,9 +132,10 @@ const jsonLd = {
 			image: "/assets/logo-cynthia.png",
 			priceRange: "$$",
 			sameAs: [
-				"https://instagram.com/cynthiacosmetique",
-				"https://facebook.com/cynthiacosmetique",
-				"https://tiktok.com/@cynthiacosmetique",
+				"https://www.instagram.com/cynthiacosmetique",
+				"https://www.facebook.com/p/Cynthia-cosmetique-100069296700084/",
+				"https://www.tiktok.com/@cynthia.cosmtique5",
+				"https://www.linkedin.com/in/cynthia-cosmetique-7385a2216/",
 			],
 		},
 		{
@@ -172,51 +173,7 @@ export default function RootLayout({
 				<script
 					type="application/ld+json"
 					/* biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD */
-					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-				/>
-				<script
-					type="application/ld+json"
-					/* biome-ignore lint/security/noDangerouslySetInnerHtml: static FAQ JSON-LD */
-					dangerouslySetInnerHTML={{
-						__html: JSON.stringify({
-							"@context": "https://schema.org",
-							"@type": "FAQPage",
-							mainEntity: [
-								{
-									"@type": "Question",
-									name: "Le microneedling fait-il mal ?",
-									acceptedAnswer: {
-										"@type": "Answer",
-										text: "Un anesthésiant topique est appliqué avant la séance pour minimiser toute inconfort. La plupart des clientes décrivent une sensation de légères picotements.",
-									},
-								},
-								{
-									"@type": "Question",
-									name: "Combien de séances faut-il ?",
-									acceptedAnswer: {
-										"@type": "Answer",
-										text: "En général, 3 à 6 séances sont recommandées pour des résultats optimaux, espacées de 3 à 4 semaines. Votre protocole sera adapté lors du diagnostic.",
-									},
-								},
-								{
-									"@type": "Question",
-									name: "Comment se déroule une séance ?",
-									acceptedAnswer: {
-										"@type": "Answer",
-										text: "Après un nettoyage approfondi, nous appliquons le protocole adapté à votre peau. La durée moyenne est de 45 minutes à 1 heure.",
-									},
-								},
-								{
-									"@type": "Question",
-									name: "Quels sont les moyens de paiement ?",
-									acceptedAnswer: {
-										"@type": "Answer",
-										text: "Nous acceptons les paiements en espèces, par Mobile Money (Orange Money, MTN) ainsi que par carte bancaire.",
-									},
-								},
-							],
-						}),
-					}}
+					dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
 				/>
 			</body>
 		</html>
