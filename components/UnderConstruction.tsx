@@ -52,7 +52,7 @@ export function UnderConstruction({ title, subtitle }: UnderConstructionProps) {
 			<div className="container-luxe relative">
 				<div className="mx-auto flex max-w-lg flex-col items-center text-center">
 					{/* Icône */}
-					<Reveal>
+					<Reveal direction="none">
 						<motion.div
 							animate={{ rotate: [0, -8, 0, 8, 0] }}
 							transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
@@ -92,7 +92,7 @@ export function UnderConstruction({ title, subtitle }: UnderConstructionProps) {
 							external
 							variant="gold"
 							size="lg"
-							className="shadow-soft"
+							className="animate-pulse-glow shadow-gold"
 						>
 							Nous contacter
 						</Button>

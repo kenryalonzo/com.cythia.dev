@@ -133,7 +133,6 @@ function Photo({
 						alt={frames.find((item) => item.id === frame)?.alt ?? ""}
 						loading={portrait && !large ? "eager" : "lazy"}
 						fetchPriority={portrait && !large ? "high" : undefined}
-						quality={large ? 85 : 75}
 						fill
 						src={visuals[frame]}
 						sizes={

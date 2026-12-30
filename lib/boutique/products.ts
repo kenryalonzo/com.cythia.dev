@@ -7,6 +7,3 @@ export const products: readonly Product[] = [lenses];
 export function findProductBySlug(slug: string) {
 	return products.find((item) => item.slug === slug);
 }
-export function findProductById(id: string) {
-	return products.find((item) => item.id === id);
-}

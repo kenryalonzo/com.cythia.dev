@@ -1,9 +1,9 @@
 import { ArrowUp, Phone, Plus } from "lucide-react";
 import Image from "next/image";
-import { Reveal } from "@/components/ui/Reveal";
+
 import type { LensProduct } from "@/lib/boutique/model";
+import { price } from "@/lib/boutique/model";
 import { site } from "@/lib/site";
-import { price } from "@/lib/treatments";
 
 export function lensFaqs(offer: LensProduct) {
 	const [simple, kit] = offer.formats;
@@ -35,7 +35,7 @@ export function LensDetails({ offer }: { offer: LensProduct }) {
 	return (
 		<>
 			<section className="section-space bg-ivory" aria-labelledby="coffret">
-				<Reveal className="container-luxe grid items-center gap-8 md:grid-cols-2 md:gap-[8%]">
+				<div className="container-luxe grid items-center gap-8 md:grid-cols-2 md:gap-[8%]">
 					<div className="relative aspect-square overflow-hidden rounded-3xl bg-cream md:order-last">
 						<Image
 							fill
@@ -80,10 +80,10 @@ export function LensDetails({ offer }: { offer: LensProduct }) {
 							Choisir ma formule <ArrowUp size={16} aria-hidden="true" />
 						</a>
 					</div>
-				</Reveal>
+				</div>
 			</section>
 			<section className="section-space bg-cream" id="questions">
-				<Reveal className="container-luxe grid gap-7 md:grid-cols-[.8fr_1.2fr] md:gap-[8%]">
+				<div className="container-luxe grid gap-7 md:grid-cols-[.8fr_1.2fr] md:gap-[8%]">
 					<div>
 						<p className="eyebrow">Cynthia à vos côtés</p>
 						<h2 className="mt-4 text-[clamp(2rem,3.7vw,3.4rem)]">
@@ -109,7 +109,7 @@ export function LensDetails({ offer }: { offer: LensProduct }) {
 							</details>
 						))}
 					</div>
-				</Reveal>
+				</div>
 			</section>
 		</>
 	);

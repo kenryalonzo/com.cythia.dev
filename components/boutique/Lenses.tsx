@@ -1,15 +1,16 @@
 "use client";
 
-import { ArrowRight, Check, ChevronDown, Truck } from "lucide-react";
-import { useRef, useState } from "react";
-import { Checkout } from "@/components/boutique/Checkout";
-import { CopyProductLink } from "@/components/boutique/CopyProductLink";
+import { Check, ChevronDown } from "lucide-react";
+import { useState } from "react";
 import { type Frame, Lookbook } from "@/components/boutique/Lookbook";
-import { OrderLabel } from "@/components/boutique/ShopControls";
-import { Button } from "@/components/ui/Button";
-import type { LensProduct, Selection, Shade, Shop } from "@/lib/boutique/model";
-import { site, waLink } from "@/lib/site";
-import { price } from "@/lib/treatments";
+import { ProductContact } from "@/components/boutique/ProductContact";
+import {
+	displayedSelection,
+	type LensProduct,
+	price,
+	type Selection,
+	type Shade,
+} from "@/lib/boutique/model";
 import { cn } from "@/lib/utils";
 
 function Palette({
@@ -88,34 +89,30 @@ function Palette({
 
 export function Lenses({
 	offer,
-	shop,
 	initial,
 }: {
 	offer: LensProduct;
-	shop: Shop | null;
-	initial: Selection;
+
+	initial: Partial<Selection>;
 }) {
-	const [shade, setShade] = useState<Shade>(
-		() => offer.shades.find((s) => s.id === initial.shade) ?? offer.shades[0],
-	);
-	const [second, setSecond] = useState<Shade | null>(
-		() => offer.shades.find((s) => s.id === initial.secondShade) ?? null,
-	);
-	const [format, setFormat] = useState<(typeof offer.formats)[number]>(
-		offer.formats.find((s) => s.id === initial.format) ?? offer.formats[0],
-	);
-	const [quantity, setQuantity] = useState(initial.quantity);
-	const [frame, setFrame] = useState<Frame>("portrait");
-	const checkout = useRef<HTMLDialogElement>(null);
-	const delivery = offer.fulfilment[0];
-	const total = quantity === 2 ? format.duoPrice : format.price;
-	const selection: Selection = {
-		format: format.id,
+	const [choice, setChoice] = useState(initial);
+	const {
 		quantity,
-		shade: shade.id,
-		secondShade: quantity === 2 ? second?.id : undefined,
-	};
-	const demo = shop?.mode === "demo";
+		shade: firstId,
+		format: formatId,
+		secondShade,
+	} = displayedSelection(offer, choice);
+	const shade = offer.shades.find((s) => s.id === firstId) ?? offer.shades[0];
+	const second = offer.shades.find((s) => s.id === secondShade);
+	const format =
+		offer.formats.find((f) => f.id === formatId) ?? offer.formats[0];
+	const [frame, setFrame] = useState<Frame>("portrait");
+	function setShade(value: Shade) {
+		setChoice({ ...choice, shade: value.id });
+	}
+	function setSecond(value: Shade | null) {
+		setChoice({ ...choice, shade: shade.id, secondShade: value?.id });
+	}
 	const [previewSecond, setPreviewSecond] = useState(false);
 
 	return (
@@ -170,7 +167,7 @@ export function Lenses({
 									value={item.id}
 									checked={format === item}
 									onChange={() => {
-										setFormat(item);
+										setChoice({ ...choice, format: item.id });
 										setFrame(item.id);
 									}}
 								/>
@@ -205,7 +202,12 @@ export function Lenses({
 								checked={quantity === n}
 								value={n}
 								onChange={() => {
-									setQuantity(n);
+									setChoice({
+										...choice,
+										format: format.id,
+										quantity: n,
+										secondShade: n === 2 ? choice.secondShade : undefined,
+									});
 									setPreviewSecond(false);
 								}}
 							/>
@@ -244,69 +246,7 @@ export function Lenses({
 						</select>
 					</label>
 				)}
-				<div className="requires-script mt-4 md:mt-5">
-					{shop ? (
-						<Button
-							type="button"
-							size="lg"
-							className="w-full gap-2 px-3 max-[365px]:text-[.65rem] sm:px-4"
-							onClick={() => checkout.current?.showModal()}
-							icon={<ArrowRight size={18} />}
-						>
-							<OrderLabel amount={total} />
-						</Button>
-					) : (
-						<Button
-							size="lg"
-							className="w-full"
-							external
-							href={waLink(
-								`Bonjour Cynthia, pouvez-vous me confirmer la disponibilité et le tarif pour ${quantity} × ${format.title} en ${shade.label}${quantity === 2 && second ? ` et ${second.label}` : ""} ?`,
-							)}
-							icon={<ArrowRight size={18} />}
-						>
-							Vérifier la disponibilité
-						</Button>
-					)}
-				</div>
-				<noscript>
-					<p>
-						Pour vérifier les teintes et les prix, appelez Cynthia au{" "}
-						<a className="underline" href={`tel:${site.phoneRaw}`}>
-							{site.phone}
-						</a>
-						.
-					</p>
-				</noscript>
-				<div className="mt-3 space-y-1.5 text-center text-[.8rem] leading-relaxed">
-					<p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-royal">
-						<Truck size={16} aria-hidden="true" />
-						{delivery.payment}
-						<span>
-							· {delivery.estimated ? "Frais estimés" : "Frais"}{" "}
-							{price(delivery.fee)}
-						</span>
-					</p>
-					<p>
-						{shop?.mode === "whatsapp"
-							? "Finalisation sur WhatsApp · Stock à confirmer."
-							: "Retrait possible à Makepe. Stock à confirmer."}
-					</p>
-					{demo && (
-						<p className="font-medium text-bronze">
-							Démonstration · Aucun achat réel
-						</p>
-					)}
-				</div>
-				<CopyProductLink slug={offer.slug} selection={selection} />
-				{shop && (
-					<Checkout
-						dialog={checkout}
-						shop={shop}
-						offer={offer}
-						selection={selection}
-					/>
-				)}
+				<ProductContact offer={offer} choice={choice} />
 			</div>
 		</div>
 	);

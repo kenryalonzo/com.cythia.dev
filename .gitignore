@@ -13,8 +13,6 @@
 
 # testing
 /coverage
-/playwright-report/
-/test-results/
 
 # next.js
 /.next/
@@ -42,17 +40,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# commandes locales et journaux SQLite
-*.sqlite
-*.sqlite-*
-
-# Supports de présentation et échanges de travail conservés localement
-/docs/message-cynthia.txt
-/docs/liens-facebook.txt
-/docs/boutique.md
-/docs/visuels-boutique.md
-/docs/qualite.md
-/docs/*.jpg
-/docs/demonstration-lentilles.mp4
-/docs/archives/

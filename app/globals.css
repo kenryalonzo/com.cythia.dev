@@ -22,7 +22,6 @@
 	--color-gold: #fdcf02;
 	--color-gold-warm: #f5c518;
 	--color-gold-deep: #c9a227;
-	--color-bronze: #826614;
 	--color-gold-soft: #fff7d6;
 
 	/* Surfaces — light only, black forbidden */
@@ -35,20 +34,6 @@
 	--color-slate-ink: #4a5568;
 	--color-slate-soft: #718096;
 	--color-slate-line: #d8dadf;
-
-	/* Échantillons indicatifs des lentilles */
-	--color-iris-honey: #c38945;
-	--color-iris-brown: #6b3a24;
-	--color-iris-hazel: #a8934f;
-	--color-iris-green: #62774d;
-	--color-iris-gemstone: #89b45b;
-	--color-iris-turquoise: #38968f;
-	--color-iris-gray: #747981;
-	--color-iris-sterling: #b1bcc1;
-	--color-iris-blue: #628ba6;
-	--color-iris-brilliant: #389fd0;
-	--color-iris-sapphire: #235896;
-	--color-iris-amethyst: #916fa0;
 
 	/* Functional */
 	--color-success: #27ae60;
@@ -74,28 +59,21 @@
 	--ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* ---------- Base ---------- */
 @layer base {
 	html {
 		-webkit-font-smoothing: antialiased;
 		text-rendering: optimizeLegibility;
-		scroll-padding-block-start: 5rem;
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		html {
-			scroll-behavior: smooth;
-		}
-	}
-	html:has(dialog[open]) {
-		overflow: hidden;
 	}
 
 	body {
-		background: var(--color-ivory);
+		background-color: var(--color-ivory);
 		color: var(--color-slate-ink);
 		font-family: var(--font-sans);
 		font-size: 1.0625rem;
 		line-height: 1.65;
 	}
+
 	h1,
 	h2,
 	h3,
@@ -106,316 +84,167 @@
 		line-height: 1.1;
 		letter-spacing: -0.02em;
 	}
-	h1 em,
-	h2 em,
-	h3 em {
-		font-weight: 500;
-	}
+
 	::selection {
 		background: var(--color-gold);
 		color: var(--color-royal);
 	}
-	:focus-visible {
-		outline: 2px solid var(--color-royal);
-		outline-offset: 5px;
-	}
-	summary {
-		cursor: pointer;
-		list-style: none;
-	}
-	summary::-webkit-details-marker {
-		display: none;
-	}
-	button {
-		cursor: pointer;
-	}
 }
 
-@utility container-luxe {
-	width: 100%;
-	max-width: 80rem;
-	margin-inline: auto;
-	padding-inline: clamp(1.25rem, 5vw, 2.5rem);
-}
+/* ---------- Utilities ---------- */
+@layer utilities {
+	.font-display {
+		font-family: var(--font-display);
+	}
 
-@layer components {
+	/* Eyebrow / label — uppercase, wide tracking, gold */
 	.eyebrow {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.9rem;
-		color: var(--color-bronze);
 		font-family: var(--font-sans);
-		font-size: 0.73rem;
-		font-weight: 600;
+		text-transform: uppercase;
 		letter-spacing: 0.18em;
-		line-height: 1.55;
-		text-transform: uppercase;
-	}
-	.eyebrow::before {
-		content: "";
-		width: 2.6rem;
-		height: 1px;
-		background: var(--color-gold-deep);
-		flex-shrink: 0;
-	}
-	.section-space {
-		padding-block: clamp(4.25rem, 8.25vw, 8rem);
-	}
-	.section-title {
-		font-size: clamp(2.3rem, 4.45vw, 4rem);
-		line-height: 1.1;
-		text-wrap: balance;
-	}
-	.page-title {
-		font-size: clamp(3rem, 6.3vw, 5.9rem);
-		line-height: 1.05;
-		text-wrap: balance;
-	}
-	.text-link {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.7rem;
-		min-height: 2.75rem;
-		width: fit-content;
-		font-weight: 600;
 		font-size: 0.75rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--color-royal);
-		background:
-			linear-gradient(var(--color-gold-deep), var(--color-gold-deep)) left
-			bottom 0.25rem / 100% 1px no-repeat;
-		transition: background-size 0.5s var(--ease-luxe);
-	}
-	.text-link:is(:hover, :focus-visible) {
-		background-size: 1.6rem 1px;
-	}
-	.text-link svg {
-		transition: transform 0.5s var(--ease-luxe);
-	}
-	.text-link:hover svg {
-		transform: translate(2px, -2px);
-	}
-	.circle-button {
-		display: inline-grid;
-		place-items: center;
-		width: 3rem;
-		height: 3rem;
-		border: 1px solid color-mix(in srgb, var(--color-royal) 35%, transparent);
-		color: var(--color-royal);
-		border-radius: 50%;
-		transition:
-			background 0.4s var(--ease-luxe),
-			border-color 0.4s var(--ease-luxe);
-	}
-	.circle-button:hover {
-		background: var(--color-gold);
-		border-color: var(--color-gold);
-	}
-	.hero-paper {
-		background:
-			radial-gradient(
-				ellipse 52% 85% at 82% 53%,
-				var(--color-cream-deep),
-				transparent
-			),
-			linear-gradient(120deg, var(--color-ivory) 24%, var(--color-cream) 100%);
-	}
-	.hero-portrait {
-		position: relative;
-		height: clamp(20rem, 91vw, 34rem);
-		margin-top: -0.5rem;
-	}
-	.hero-title {
-		font-size: clamp(2.8rem, 13.55vw, 5.25rem);
-		line-height: 1.03;
-		letter-spacing: -0.035em;
+		font-weight: 600;
+		color: #8A6E15;
 	}
 
-	@media (min-width: 48rem) {
-		.hero-portrait {
-			position: absolute;
-			bottom: 0;
-			left: calc(50% - min(16%, 15.5rem));
-			width: min(73%, 78rem);
-			height: min(100%, 53vw);
-			margin: 0;
-		}
-		.hero-title {
-			font-size: clamp(3.5rem, 6.92vw, 6.55rem);
-		}
-	}
-	@media (min-width: 48rem) and (max-width: 64rem) {
-		.hero-portrait {
-			height: min(100%, 62vw);
-		}
-	}
-	@media (min-width: 134rem) {
-		.hero-portrait {
-			mask-image: linear-gradient(to left, transparent, var(--color-ivory) 16%);
-		}
-	}
-	@media (max-width: 30rem) {
-		.eyebrow {
-			font-size: 0.65rem;
-			gap: 0.7rem;
-			letter-spacing: 0.155em;
-		}
-		.eyebrow::before {
-			width: 1.7rem;
-		}
-	}
-}
-
-@keyframes lift-in {
-	from {
-		opacity: 0;
-		transform: translateY(18px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-@keyframes portrait-in {
-	from {
-		transform: scale(1.045);
-	}
-	to {
-		transform: scale(1);
-	}
-}
-@keyframes write-line {
-	from {
-		stroke-dashoffset: 1;
-	}
-	to {
-		stroke-dashoffset: 0;
-	}
-}
-@media (prefers-reduced-motion: no-preference) {
-	.hero-intro,
-	dialog[open] nav,
-	details[open] > .answer {
-		animation: lift-in 0.75s var(--ease-luxe) both;
-	}
-	.hero-portrait img {
-		animation: portrait-in 1.35s var(--ease-luxe) both;
-	}
-	.signature {
-		stroke-dasharray: 1;
-		animation: write-line 0.9s 0.25s var(--ease-luxe) both;
-	}
-	@supports (animation-timeline: scroll()) {
-		@keyframes turn-seal {
-			to {
-				transform: rotate(55deg);
-			}
-		}
-		@keyframes float-portrait {
-			to {
-				translate: 0 5%;
-			}
-		}
-		.hero-seal,
-		.hero-portrait {
-			animation: turn-seal linear both;
-			animation-timeline: scroll(root);
-			animation-range: 0 95vh;
-		}
-		.hero-portrait {
-			animation-name: float-portrait;
-		}
-	}
-}
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		animation: none;
-		transition-duration: 0s;
-		transition-delay: 0s;
-		scroll-behavior: auto;
-	}
-}
-
-@layer components {
-	.field {
-		display: grid;
-		min-width: 0;
-		gap: 0.4rem;
-		color: var(--color-royal);
-		font-size: 0.9rem;
-		font-weight: 500;
+	/* Subtle luxury divider */
+	.hairline {
+		background: linear-gradient(
+			to right,
+			transparent,
+			var(--color-slate-line) 20%,
+			var(--color-slate-line) 80%,
+			transparent
+		);
 	}
 
-	.field :is(select, input, textarea) {
+	/* Container rhythm */
+	.container-luxe {
 		width: 100%;
-		min-height: 3rem;
-		padding: 0.625rem 0.875rem;
-		font-size: 1rem;
-		font-weight: 400;
-		border-radius: 0.75rem;
-		color: var(--color-slate-ink);
-		background-color: var(--color-ivory);
-		border: 1px solid var(--color-slate-soft);
-		transition: border-color 0.3s var(--ease-luxe);
+		max-width: 80rem; /* 1280px */
+		margin-inline: auto;
+		padding-inline: 1.5rem;
 	}
-	.field :is(select, input, textarea):focus-visible {
-		border-color: var(--color-royal);
-		outline-offset: 2px;
+	@media (min-width: 768px) {
+		.container-luxe {
+			padding-inline: 2rem;
+		}
 	}
-	.field textarea::placeholder {
-		color: var(--color-slate-ink);
+	@media (min-width: 1280px) {
+		.container-luxe {
+			padding-inline: 2.5rem;
+		}
 	}
-}
 
-@media (scripting: none) {
-	.requires-script {
-		display: none;
+	/* Soft animated gold glow for premium accents (used sparingly) */
+	.text-gradient-gold {
+		background: linear-gradient(100deg, #c9a227 0%, #fdcf02 45%, #c9a227 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
 	}
-}
 
-@layer components {
-	.lens-sample {
-		display: inline-block;
-		flex-shrink: 0;
-		border-radius: 50%;
-		background:
-			radial-gradient(
-				circle at 38% 35%,
-				var(--color-ivory) 0 4%,
-				transparent 6%
+	/* Pulse glow — aggressive CTA animation (gold ring expand + scale nudge) */
+	@keyframes pulse-glow {
+		0%,
+		100% {
+			box-shadow:
+				0 0 0 0 rgba(253, 207, 2, 0.6),
+				0 4px 20px rgba(253, 207, 2, 0.3);
+			transform: scale(1);
+		}
+		50% {
+			box-shadow:
+				0 0 0 18px rgba(253, 207, 2, 0),
+				0 8px 32px rgba(253, 207, 2, 0.4);
+			transform: scale(1.06);
+		}
+	}
+
+	.animate-pulse-glow {
+		animation: pulse-glow 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+		will-change: transform, box-shadow;
+	}
+
+	/* Shine sweep — light reflection across a surface */
+	@keyframes shine-sweep {
+		0% {
+			transform: translateX(-100%) skewX(-15deg);
+		}
+		100% {
+			transform: translateX(200%) skewX(-15deg);
+		}
+	}
+
+	.animate-shine {
+		animation: shine-sweep 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+	}
+
+	/* Slow pan — subtle background movement */
+	@keyframes slow-pan {
+		0%,
+		100% {
+			transform: scale(1.05) translate(0, 0);
+		}
+		50% {
+			transform: scale(1.08) translate(-1%, -1%);
+		}
+	}
+
+	.animate-slow-pan {
+		animation: slow-pan 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+	}
+
+	/* Content-visibility: skip rendering for below-fold sections */
+	.section-below-fold {
+		content-visibility: auto;
+		contain-intrinsic-size: 1px 500px;
+	}
+
+	/* Promote animated elements to their own GPU layer */
+	.gpu-layer {
+		will-change: transform;
+		transform: translateZ(0);
+	}
+
+	/* Specific Backgrounds */
+	.bg-hero-halo {
+		background: radial-gradient(
+				1100px 600px at 78% 18%,
+				var(--color-gold-soft) 0%,
+				transparent 60%
 			),
 			radial-gradient(
-				circle,
-				color-mix(in srgb, currentColor 42%, var(--color-slate-ink)) 0 19%,
-				transparent 23% 60%,
-				color-mix(in srgb, currentColor 64%, var(--color-slate-ink)) 68%
-			),
-			repeating-conic-gradient(
-				currentColor 0deg,
-				transparent 5deg,
-				currentColor 10deg
-			),
-			radial-gradient(
-				circle,
-				color-mix(in srgb, currentColor 58%, var(--color-cream-deep)),
-				currentColor 78%
+				900px 700px at 8% 90%,
+				var(--color-royal-soft) 0%,
+				transparent 55%
 			);
 	}
-	.shop-sheet {
-		width: min(100%, 33rem);
-		max-width: 100%;
-		max-height: 95dvh;
-		padding-bottom: env(safe-area-inset-bottom);
-		overscroll-behavior: contain;
-		scrollbar-width: thin;
+
+	.bg-portrait-overlay {
+		background: linear-gradient(
+			to top,
+			rgba(247, 243, 234, 0.25),
+			transparent 50%
+		);
+	}
+
+	/* Reduced motion: honor user preference. Low specificity so app styles can override. */
+	@media (prefers-reduced-motion: reduce) {
+		:where(*, *::before, *::after) {
+			animation-duration: 0.001ms;
+			animation-iteration-count: 1;
+			transition-duration: 0.001ms;
+			scroll-behavior: auto;
+		}
 	}
 }
-@media (prefers-reduced-motion: no-preference) {
-	.shop-sheet[open] {
-		animation: lift-in 0.5s var(--ease-luxe) both;
+
+/* ---------- @utility (must be top-level, not inside @layer) ---------- */
+@utility scrollbar-hidden {
+	&::-webkit-scrollbar {
+		display: none;
 	}
+	-ms-overflow-style: none;
+	scrollbar-width: none;
 }

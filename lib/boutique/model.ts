@@ -1,5 +1,7 @@
 export type Shade = { id: string; label: string; color: string };
+type Preview = { url: string; alt: string; width: number; height: number };
 export type Format = {
+	preview?: Preview;
 	id: string;
 	title: string;
 	price: number;
@@ -10,7 +12,6 @@ export type Fulfilment = {
 	title: string;
 	fee: number;
 	estimated: boolean;
-	addressRequired: boolean;
 	info: string;
 	payment: string;
 };
@@ -23,6 +24,7 @@ type ProductInfo = {
 	metaTitle: string;
 	description: string;
 	image: string;
+	preview?: Preview;
 	followUp: string;
 };
 
@@ -45,123 +47,53 @@ export type Product =
 			shades: readonly Shade[];
 			fulfilment: readonly [Fulfilment, ...Fulfilment[]];
 	  });
-export type Shop = { mode: "demo" | "live" | "whatsapp" };
 export type Selection = {
 	format: string;
 	shade?: string;
 	secondShade?: string;
 	quantity: number;
 };
-export type Contact = { name: string; phone: string; address: string };
-export type Purchase = Selection &
-	Contact & {
-		productId: string;
-		delivery: string;
-		requestId: string;
-		version: string;
-		mode: Shop["mode"];
-		total: number;
-		source?: string;
-		campaign?: string;
-	};
-
-export const sampleContact: Contact = {
-	name: "Cliente test",
-	phone: "600 00 00 00",
-	address: "Makepe, adresse test",
-};
-export const phonePattern = String.raw`(?:\+237|00237|237)?[ .\-]*[26](?:[ .\-]*[0-9]){8}`;
-
 export type Query = Record<string, string | string[] | undefined>;
 
-// Les paramètres publicitaires ne proposent que des choix du catalogue.
-export function initialSelection(offer: Product, query: Query): Selection {
-	const format =
-		offer.formats.find((option) => option.id === query.formule) ??
-		offer.formats[0];
-	const shade =
-		offer.shades.find((option) => option.id === query.teinte) ??
-		offer.shades[0];
+// Seuls les choix explicites de la publicité ou de la cliente entrent dans le message.
+export function requestedSelection(
+	offer: Product,
+	query: Query,
+): Partial<Selection> {
+	const format = offer.formats.find((option) => option.id === query.formule);
+	const shade = offer.shades.find((option) => option.id === query.teinte);
 	const quantity =
-		query.quantite === "2" && format.duoPrice !== undefined ? 2 : 1;
+		query.quantite === "2" &&
+		(format ?? offer.formats[0]).duoPrice !== undefined
+			? 2
+			: query.quantite === "1"
+				? 1
+				: undefined;
 	const second =
-		quantity === 2 && offer.presentation === "colorblends"
+		quantity === 2 && shade && offer.presentation === "colorblends"
 			? offer.shades.find((s) => s.id === query.teinte2)
 			: undefined;
 	return {
-		format: format.id,
+		format: format?.id,
 		shade: shade?.id,
 		quantity,
 		secondShade: second?.id,
 	};
 }
 
-export function quote(
+// Le premier coloris est une simulation, même quand la cliente n’a rien choisi.
+export function displayedSelection(
 	offer: Product,
-	selection: Selection & { delivery: string },
-) {
-	const { quantity, delivery, secondShade } = selection;
-	const pack = offer.formats.find((format) => format.id === selection.format);
-	const shade = offer.shades.find((s) => s.id === selection.shade);
-	const other = offer.shades.find((s) => s.id === secondShade);
-	const method = offer.fulfilment.find((option) => option.id === delivery);
-	if (
-		!pack ||
-		!method ||
-		(offer.shades.length ? !shade : selection.shade !== undefined) ||
-		(quantity !== 1 && quantity !== 2) ||
-		(secondShade !== undefined &&
-			(offer.presentation !== "colorblends" || !other || quantity !== 2))
-	)
-		return null;
-	const subtotal = quantity === 2 ? pack.duoPrice : pack.price;
-	if (
-		subtotal === undefined ||
-		!Number.isSafeInteger(subtotal) ||
-		subtotal <= 0
-	)
-		return null;
+	choice: Partial<Selection>,
+): Selection {
 	return {
-		productId: offer.id,
-		productSlug: offer.slug,
-		version: offer.version,
-		formatId: pack.id,
-		shadeIds: shade
-			? [shade.id, ...(quantity === 2 ? [other?.id ?? shade.id] : [])]
-			: [],
-		product: offer.name,
-		pack: pack.title,
-		shade: shade
-			? other && other !== shade
-				? `${shade.label} et ${other.label}`
-				: shade.label
-			: "",
-		quantity,
-		subtotal,
-		delivery: method.title,
-		fee: method.fee,
-		estimated: method.estimated,
-		total: subtotal + method.fee,
-		payment: method.payment,
-		followUp: offer.followUp,
-		info: method.info,
-		addressRequired: method.addressRequired,
+		format: choice.format ?? offer.formats[0].id,
+		shade: choice.shade ?? offer.shades[0]?.id,
+		quantity: choice.quantity ?? 1,
+		secondShade: choice.quantity === 2 ? choice.secondShade : undefined,
 	};
 }
 
-export type Receipt = NonNullable<ReturnType<typeof quote>> & {
-	reference: string;
-	demo: boolean;
-};
-export const states = ["À traiter", "Confirmée", "Remise", "Annulée"] as const;
-export type OrderState = (typeof states)[number];
-export type AlertStatus = "acceptée" | "échec" | "non configurée";
-export type Alerts = { whatsapp: AlertStatus; email: AlertStatus };
-export type OrderRecord = Receipt &
-	Contact & {
-		created: string;
-		state: OrderState;
-		source: string;
-		campaign: string;
-		alerts?: Alerts;
-	};
+export function price(amount: number) {
+	return `${amount.toLocaleString("fr-FR")} FCFA`;
+}

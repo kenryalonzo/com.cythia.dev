@@ -1,85 +1,123 @@
-import { ArrowUpRight, Plus } from "lucide-react";
+"use client";
+
+import { motion } from "framer-motion";
 import Image from "next/image";
+import { Filaments } from "@/components/ui/Filaments";
+import { skinConcernIcons } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { waLink } from "@/lib/site";
 
-const concerns = [
+type Concern = {
+	iconKey: keyof typeof skinConcernIcons;
+	title: string;
+	description: string;
+};
+
+const concerns: Concern[] = [
 	{
-		name: "Acné et imperfections",
-		text: "Nous commençons par faire le point sur votre nettoyage quotidien, les produits que vous utilisez et les zones où apparaissent les imperfections.",
+		iconKey: "acne",
+		title: "Acné & imperfections",
+		description:
+			"Réduisez les boutons, les imperfections et retrouvez une peau nette et saine.",
 	},
 	{
-		name: "Taches et hyperpigmentation",
-		text: "Nous discutons de l’évolution de vos taches et de vos habitudes de soin avant de choisir un rituel pour votre teint.",
+		iconKey: "spots",
+		title: "Taches & hyperpigmentation",
+		description:
+			"Atténuez les taches brunes et retrouvez un teint uniforme et lumineux.",
 	},
 	{
-		name: "Teint terne et fatigue",
-		text: "Hydratation ou soin éclat ? Vos sensations après le nettoyage nous aident à choisir entre les deux.",
+		iconKey: "dull",
+		title: "Peau terne & fatiguée",
+		description:
+			"Redonnez éclat, douceur et fraîcheur à votre peau jour après jour.",
 	},
 	{
-		name: "Marques et pores visibles",
-		text: "Nous observons le relief de votre peau et les zones qui vous préoccupent, puis nous vous présentons les soins envisageables.",
+		iconKey: "scars",
+		title: "Cicatrices & pores dilatés",
+		description:
+			"Améliorez la texture de votre peau et resserrez vos pores en profondeur.",
 	},
 ];
 
 export function SkinConcerns() {
 	return (
-		<section id="soins-visage" className="section-space bg-ivory">
-			<div className="container-luxe grid items-center gap-10 md:grid-cols-[0.9fr_1fr] md:gap-[7%] lg:gap-[10%]">
-				<Reveal className="relative order-last mx-auto w-full md:order-first">
-					<div className="relative aspect-[6/5] overflow-hidden rounded-t-full bg-cream sm:aspect-[5/4] md:aspect-[4/5]">
-						<Image
-							src="/assets/images/brow_lift.avif"
-							fill
-							sizes="(min-width:1280px) 510px, (min-width:768px) 44vw, 92vw"
-							alt="Une femme pose délicatement ses mains sur ses joues"
-							className="object-cover object-[center_35%]"
-						/>
-					</div>
-					<div className="pointer-events-none absolute -inset-x-2 -top-2 bottom-0 rounded-t-full border border-b-0 border-gold-deep/55 md:-inset-x-3 md:-top-3" />
-				</Reveal>
-				<Reveal delay={0.08}>
-					<SectionHeading eyebrow="Notre philosophie">
-						Chaque peau a <em>son histoire.</em>
-					</SectionHeading>
-					<p className="mt-6 max-w-lg text-pretty">
-						Avant de choisir un soin, nous vous écoutons. Qu’aimeriez-vous
-						changer, et qu’aimez-vous déjà dans votre peau&nbsp;?
-					</p>
-					<div className="mt-8 border-t border-royal/15">
-						{concerns.map(({ name, text }) => (
-							<details
-								key={name}
-								name="peau"
-								className="group border-b border-royal/15"
-							>
-								<summary className="flex items-center justify-between gap-4 py-4 font-display text-xl font-semibold text-royal hover:text-royal-light lg:text-2xl">
-									{name}
-									<Plus
-										aria-hidden="true"
-										size={21}
-										strokeWidth={1.4}
-										className="shrink-0 transition-transform duration-500 ease-luxe group-open:rotate-45"
-									/>
-								</summary>
-								<div className="answer pb-6 text-base">
-									<p>{text}</p>
-									<a
-										className="text-link mt-2"
-										href={waLink(
-											`Bonjour Cynthia, j’aimerais vous parler de ma peau. Mon sujet est « ${name} ».`,
-										)}
-									>
-										En parler sur WhatsApp{" "}
-										<ArrowUpRight aria-hidden="true" size={16} />
-									</a>
-								</div>
-							</details>
-						))}
-					</div>
-				</Reveal>
+		<Reveal
+			as="section"
+			variant="scroll"
+			id="soins-visage"
+			className="section-below-fold relative overflow-hidden bg-ivory py-12 md:py-20"
+		>
+			{/* Background image avec mouvement lent */}
+			<div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+				<Image
+					src="/assets/images/background-segond-section.webp"
+					alt=""
+					fill
+					sizes="100vw"
+					loading="eager"
+					className="animate-slow-pan object-cover opacity-40"
+				/>
+				<div className="absolute inset-0 bg-ivory/40" />
 			</div>
-		</section>
+
+			<Filaments intensity="soft" />
+
+			<div className="container-luxe relative">
+				<SectionHeading
+					eyebrow="Votre peau vous parle"
+					title="Chaque peau a son histoire,"
+					highlight="chaque problème a sa solution."
+					description="Quel que soit votre souci, nous avons un soin adapté pour révéler votre éclat naturel et restaurer votre confiance."
+					align="left"
+					className="mb-12"
+				/>
+
+				{/* Grid — 4 colonnes avec mini description */}
+				<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+					{concerns.map((c, i) => {
+						const Icon = skinConcernIcons[c.iconKey];
+						return (
+							<Reveal key={c.title} delay={i * 0.06}>
+								<motion.a
+									href={waLink(
+										`Bonjour Cynthia, je m'intéresse au soin : ${c.title}.`,
+									)}
+									target="_blank"
+									rel="noopener noreferrer"
+									whileHover={{ y: -8, scale: 1.02 }}
+									transition={{ type: "spring", stiffness: 300, damping: 20 }}
+									className="group relative flex h-full flex-col rounded-2xl bg-white/80 p-6 shadow-soft ring-1 ring-slate-line/20 backdrop-blur-sm transition-all duration-500 hover:bg-white hover:shadow-card hover:ring-gold/30"
+								>
+									<span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gold-soft text-gold-deep ring-1 ring-gold/15 transition-all duration-300 group-hover:scale-110 group-hover:bg-gold group-hover:text-royal">
+										<Icon className="h-6 w-6" />
+									</span>
+									<h3 className="mt-5 font-display text-base font-bold leading-snug text-royal">
+										{c.title}
+									</h3>
+									<p className="mt-2 text-[13px] leading-relaxed text-slate-ink/70">
+										{c.description}
+									</p>
+									<div className="mt-6 flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gold-deep opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">
+										<span>En savoir plus</span>
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											strokeWidth="3"
+											className="h-3 w-3"
+											aria-hidden="true"
+										>
+											<path d="M5 12h14M12 5l7 7-7 7" />
+										</svg>
+									</div>
+								</motion.a>
+							</Reveal>
+						);
+					})}
+				</div>
+			</div>
+		</Reveal>
 	);
 }

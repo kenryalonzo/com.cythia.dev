@@ -1,32 +1,38 @@
-import { pathForProduct, site } from "../site";
-import { price } from "../treatments";
-import type { Contact, Receipt } from "./model";
+import { selectionLink } from "./links";
+import type { Product, Selection } from "./model";
 
-export function orderMessage(order: Receipt, contact: Contact) {
-	const line = (text: string) => text.trim().replace(/\s+/g, " ");
-	return [
-		"Bonjour Cynthia, je souhaite confirmer cette commande.",
-		"",
-		`Réf. ${order.reference} · ${order.productId}`,
-		order.product,
-		`${order.quantity} × ${order.pack}${order.shade ? ` · ${order.shade}` : ""} — ${price(order.subtotal)}`,
-		`${order.delivery} · ${order.fee ? price(order.fee) : "sans frais"}`,
-		`*Total${order.estimated ? " estimé" : ""} · ${price(order.total)}*`,
-		order.payment,
-		"",
-		line(contact.name),
-		line(contact.phone),
-		...(order.addressRequired ? [line(contact.address)] : []),
-		"",
-		"Pouvez-vous me confirmer la disponibilité, le montant et le délai ? Merci.",
-		site.url + pathForProduct(order.productSlug),
-	].join("\n");
-}
-
-// Une référence de conversation, sans compter un achat ou une réception.
-export function conversationReference() {
-	const bytes = crypto.getRandomValues(new Uint8Array(6));
-	return `WA-${Array.from(bytes, (n) => n.toString(16).padStart(2, "0"))
-		.join("")
-		.toUpperCase()}`;
+// Un début de conversation. La cliente et Cynthia conviennent du prix et de la remise.
+export function productMessage(offer: Product, choice: Partial<Selection>) {
+	const pack = offer.formats.find((f) => f.id === choice.format);
+	const shade = offer.shades.find((s) => s.id === choice.shade);
+	const second =
+		choice.quantity === 2 &&
+		offer.shades.find((s) => s.id === choice.secondShade);
+	const color = shade
+		? ` en ${shade.label}${second && second !== shade ? ` et ${second.label}` : ""}`
+		: "";
+	let text: string;
+	if (offer.presentation === "colorblends") {
+		const kit = pack?.id === "kit";
+		const product =
+			choice.quantity === 2
+				? kit
+					? "deux kits complets"
+					: "deux paires"
+				: kit
+					? "le kit complet"
+					: pack
+						? "une paire seule"
+						: "les lentilles";
+		text =
+			choice.quantity || pack || shade
+				? `Bonjour Madame, vos lentilles de couleur m’intéressent. Avez-vous ${product}${color} en stock ?`
+				: "Bonjour Madame, vos lentilles de couleur m’intéressent. Quelles teintes avez-vous en ce moment ?";
+	} else {
+		const details = pack
+			? ` · ${choice.quantity === 2 ? pack.duo : pack.title}`
+			: "";
+		text = `Bonjour Madame, ce produit m’intéresse. Est-il encore disponible ?\n${offer.name}${details}${color}`;
+	}
+	return `${text}\n\n${selectionLink(offer.slug, choice)}`;
 }

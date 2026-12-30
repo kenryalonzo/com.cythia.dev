@@ -1,0 +1,240 @@
+/* Ces ajustements restent propres aux fiches publicitaires. */
+.product-page {
+	--color-bronze: #826614;
+	--color-iris-honey: #c38945;
+	--color-iris-brown: #6b3a24;
+	--color-iris-hazel: #a8934f;
+	--color-iris-green: #62774d;
+	--color-iris-gemstone: #89b45b;
+	--color-iris-turquoise: #38968f;
+	--color-iris-gray: #747981;
+	--color-iris-sterling: #b1bcc1;
+	--color-iris-blue: #628ba6;
+	--color-iris-brilliant: #389fd0;
+	--color-iris-sapphire: #235896;
+	--color-iris-amethyst: #916fa0;
+}
+.product-page .text-iris-honey {
+	color: var(--color-iris-honey);
+}
+.product-page .text-iris-brown {
+	color: var(--color-iris-brown);
+}
+.product-page .text-iris-hazel {
+	color: var(--color-iris-hazel);
+}
+.product-page .text-iris-green {
+	color: var(--color-iris-green);
+}
+.product-page .text-iris-gemstone {
+	color: var(--color-iris-gemstone);
+}
+.product-page .text-iris-turquoise {
+	color: var(--color-iris-turquoise);
+}
+.product-page .text-iris-gray {
+	color: var(--color-iris-gray);
+}
+.product-page .text-iris-sterling {
+	color: var(--color-iris-sterling);
+}
+.product-page .text-iris-blue {
+	color: var(--color-iris-blue);
+}
+.product-page .text-iris-brilliant {
+	color: var(--color-iris-brilliant);
+}
+.product-page .text-iris-sapphire {
+	color: var(--color-iris-sapphire);
+}
+.product-page .text-iris-amethyst {
+	color: var(--color-iris-amethyst);
+}
+.product-page .text-bronze {
+	color: var(--color-bronze);
+}
+.product-page .ring-bronze {
+	--tw-ring-color: var(--color-bronze);
+}
+.product-page .container-luxe {
+	padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+}
+.product-page :is(h1, h2, h3) em {
+	font-weight: 500;
+}
+.product-page :focus-visible {
+	outline: 2px solid var(--color-royal);
+	outline-offset: 4px;
+}
+.product-page summary {
+	cursor: pointer;
+	list-style: none;
+}
+.product-page summary::-webkit-details-marker {
+	display: none;
+}
+.product-page button {
+	cursor: pointer;
+}
+.product-page :is(.eyebrow, .eyebrow::before) {
+	vertical-align: middle;
+}
+.product-page .eyebrow::before {
+	content: "";
+	width: 2.5rem;
+	height: 1px;
+	background: var(--color-gold-deep);
+	flex-shrink: 0;
+}
+.product-page .eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.85rem;
+	color: var(--color-bronze);
+	font-size: 0.73rem;
+	line-height: 1.55;
+}
+.product-page .section-space {
+	padding-block: clamp(4.25rem, 8.25vw, 8rem);
+}
+.product-page .text-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.7rem;
+	min-height: 2.75rem;
+	width: fit-content;
+	font-weight: 600;
+	font-size: 0.75rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--color-royal);
+	background:
+		linear-gradient(var(--color-gold-deep), var(--color-gold-deep)) left bottom
+		0.25rem / 100% 1px no-repeat;
+	transition: background-size 0.5s var(--ease-luxe);
+}
+.product-page .text-link:is(:hover, :focus-visible) {
+	background-size: 1.6rem 1px;
+}
+.product-page .text-link svg {
+	transition: transform 0.5s var(--ease-luxe);
+}
+.product-page .text-link:hover svg {
+	transform: translate(2px, -2px);
+}
+.product-page .circle-button {
+	display: inline-grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	border: 1px solid color-mix(in srgb, var(--color-royal) 35%, transparent);
+	color: var(--color-royal);
+	border-radius: 50%;
+	transition:
+		background 0.4s var(--ease-luxe),
+		border-color 0.4s var(--ease-luxe);
+}
+.product-page .circle-button:hover {
+	background: var(--color-gold);
+	border-color: var(--color-gold);
+}
+.product-page .hero-paper {
+	background:
+		radial-gradient(
+			ellipse 52% 85% at 82% 53%,
+			var(--color-cream-deep),
+			transparent
+		),
+		linear-gradient(120deg, var(--color-ivory) 24%, var(--color-cream) 100%);
+}
+
+.product-page .field {
+	display: grid;
+	min-width: 0;
+	gap: 0.4rem;
+	color: var(--color-royal);
+	font-size: 0.9rem;
+	font-weight: 500;
+}
+
+.product-page .field :is(select, input, textarea) {
+	width: 100%;
+	min-height: 3rem;
+	padding: 0.625rem 0.875rem;
+	font-size: 1rem;
+	font-weight: 400;
+	border-radius: 0.75rem;
+	color: var(--color-slate-ink);
+	background-color: var(--color-ivory);
+	border: 1px solid var(--color-slate-soft);
+	transition: border-color 0.3s var(--ease-luxe);
+}
+.product-page .field :is(select, input, textarea):focus-visible {
+	border-color: var(--color-royal);
+	outline-offset: 2px;
+}
+
+.product-page .lens-sample {
+	display: inline-block;
+	flex-shrink: 0;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 38% 35%, var(--color-ivory) 0 4%, transparent 6%),
+		radial-gradient(
+			circle,
+			color-mix(in srgb, currentColor 42%, var(--color-slate-ink)) 0 19%,
+			transparent 23% 60%,
+			color-mix(in srgb, currentColor 64%, var(--color-slate-ink)) 68%
+		),
+		repeating-conic-gradient(
+			currentColor 0deg,
+			transparent 5deg,
+			currentColor 10deg
+		),
+		radial-gradient(
+			circle,
+			color-mix(in srgb, currentColor 58%, var(--color-cream-deep)),
+			currentColor 78%
+		);
+}
+@media (max-width: 30rem) {
+	.product-page .eyebrow {
+		font-size: 0.65rem;
+		gap: 0.7rem;
+		letter-spacing: 0.155em;
+	}
+	.product-page .eyebrow::before {
+		width: 1.7rem;
+	}
+}
+@media (scripting: none) {
+	.product-page .requires-script {
+		display: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.product-page *,
+	.product-page *::before,
+	.product-page *::after {
+		transition-duration: 0s;
+		animation: none;
+		scroll-behavior: auto;
+	}
+}
+/* La fiche reste utilisable sans attendre la fin de l’introduction de l’institut. */
+body:has(.product-page)
+> div.fixed:has(svg[aria-label="Logo Cynthia Cosmétique"]) {
+	display: none;
+}
+html:has(.product-page dialog[open]) {
+	overflow: hidden;
+}
+@media (width < 48rem) {
+	html:has(.product-chat) {
+		scroll-padding-block-end: calc(5.5rem + env(safe-area-inset-bottom));
+	}
+	body:has(.product-chat) {
+		padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+	}
+}

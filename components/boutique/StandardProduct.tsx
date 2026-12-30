@@ -1,34 +1,29 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { Checkout } from "@/components/boutique/Checkout";
-import { CopyProductLink } from "@/components/boutique/CopyProductLink";
-import { OrderLabel } from "@/components/boutique/ShopControls";
-import { Button } from "@/components/ui/Button";
-import type { Product, Selection, Shop } from "@/lib/boutique/model";
-import { site, waLink } from "@/lib/site";
-import { price } from "@/lib/treatments";
+import { useState } from "react";
+import { ProductContact } from "@/components/boutique/ProductContact";
+import {
+	displayedSelection,
+	type Product,
+	price,
+	type Selection,
+} from "@/lib/boutique/model";
 
 // Une fiche standard n’a pas besoin des photos, de la simulation ou des textes des lentilles.
 export function StandardProduct({
 	offer,
-	shop,
 	initial,
 }: {
 	offer: Product;
-	shop: Shop | null;
-	initial: Selection;
+
+	initial: Partial<Selection>;
 }) {
-	const dialog = useRef<HTMLDialogElement>(null);
-	const [selection, setSelection] = useState(initial);
+	const [choice, setChoice] = useState(initial);
+	const selection = displayedSelection(offer, choice);
 	const format =
 		offer.formats.find((item) => item.id === selection.format) ??
 		offer.formats[0];
-	const amount =
-		selection.quantity === 2 ? (format.duoPrice ?? format.price) : format.price;
-	const delivery = offer.fulfilment[0];
 	return (
 		<section className="container-luxe grid items-center gap-8 pt-24 pb-16 sm:pt-32 md:grid-cols-2 md:gap-[7%] lg:pt-40">
 			<div className="relative aspect-square overflow-hidden rounded-3xl bg-cream-deep">
@@ -52,8 +47,8 @@ export function StandardProduct({
 						<select
 							value={selection.format}
 							onChange={(e) =>
-								setSelection({
-									...selection,
+								setChoice({
+									...choice,
 									format: e.target.value,
 									quantity: 1,
 								})
@@ -76,9 +71,7 @@ export function StandardProduct({
 						Teinte
 						<select
 							value={selection.shade}
-							onChange={(e) =>
-								setSelection({ ...selection, shade: e.target.value })
-							}
+							onChange={(e) => setChoice({ ...choice, shade: e.target.value })}
 						>
 							{offer.shades.map((item) => (
 								<option key={item.id} value={item.id}>
@@ -94,7 +87,11 @@ export function StandardProduct({
 						<select
 							value={selection.quantity}
 							onChange={(e) =>
-								setSelection({ ...selection, quantity: Number(e.target.value) })
+								setChoice({
+									...choice,
+									format: format.id,
+									quantity: Number(e.target.value),
+								})
 							}
 						>
 							<option value="1">
@@ -106,49 +103,7 @@ export function StandardProduct({
 						</select>
 					</label>
 				)}
-				{shop ? (
-					<>
-						<Button
-							className="requires-script"
-							size="lg"
-							onClick={() => dialog.current?.showModal()}
-							icon={<ArrowRight size={18} />}
-						>
-							<OrderLabel amount={amount} />
-						</Button>
-						{shop.mode === "demo" && (
-							<p className="text-sm text-bronze">
-								Démonstration · Aucun achat réel
-							</p>
-						)}
-						<Checkout
-							dialog={dialog}
-							shop={shop}
-							offer={offer}
-							selection={selection}
-						/>
-					</>
-				) : (
-					<Button
-						external
-						href={waLink(
-							`Bonjour Cynthia, avez-vous ce produit en stock ? ${offer.name}`,
-						)}
-					>
-						Vérifier la disponibilité
-					</Button>
-				)}
-				<p className="text-sm">
-					{delivery.payment} · {delivery.title} ·{" "}
-					{delivery.estimated ? "Frais estimés à " : ""}
-					{price(delivery.fee)}
-				</p>
-				<CopyProductLink slug={offer.slug} selection={selection} />
-				<noscript>
-					<a className="text-link" href={`tel:${site.phoneRaw}`}>
-						Appeler l’institut
-					</a>
-				</noscript>
+				<ProductContact offer={offer} choice={choice} />
 			</div>
 		</section>
 	);

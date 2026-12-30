@@ -1,55 +1,107 @@
-import { ArrowUpRight } from "lucide-react";
+"use client";
+
+import { motion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
-import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { site, waLink } from "@/lib/site";
+import { waLink } from "@/lib/site";
 
 export function CtaBanner() {
 	return (
-		<section
-			className="relative isolate overflow-hidden bg-cream py-16 md:py-24"
-			id="contact"
+		<Reveal
+			as="section"
+			variant="scroll"
+			className="relative overflow-hidden bg-cream py-8 sm:py-10"
 		>
-			<Image
-				src="/assets/images/left-image-effect.webp"
-				fill
-				alt=""
-				sizes="100vw"
-				className="-z-10 object-cover object-center opacity-50"
-			/>
-			<Reveal className="container-luxe flex flex-wrap items-center justify-between gap-x-6 gap-y-9">
-				<div>
-					<p className="eyebrow">Makepe, Douala</p>
-					<h2 className="section-title mt-4">
-						Prenons <em>rendez-vous.</em>
+			{/* Background silk texture */}
+			<div className="absolute inset-0 z-0">
+				<Image
+					src="/assets/images/left-image-effect.webp"
+					alt=""
+					fill
+					sizes="100vw"
+					className="object-cover opacity-40 lg:opacity-60"
+					aria-hidden
+				/>
+			</div>
+			{/* Gold flowing lines */}
+			<svg
+				className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
+				viewBox="0 0 1200 200"
+				fill="none"
+				preserveAspectRatio="xMidYMid slice"
+				aria-hidden="true"
+			>
+				<defs>
+					<linearGradient id="gold-cta" x1="0" y1="0" x2="1" y2="0">
+						<stop offset="0%" stopColor="#c9a227" stopOpacity="0" />
+						<stop offset="50%" stopColor="#fdcf02" stopOpacity="0.4" />
+						<stop offset="100%" stopColor="#c9a227" stopOpacity="0" />
+					</linearGradient>
+				</defs>
+				<motion.path
+					d="M-50 100 C 200 50, 400 150, 600 80 S 900 120, 1250 60"
+					stroke="url(#gold-cta)"
+					strokeWidth="1"
+					initial={{ pathLength: 0, opacity: 0 }}
+					whileInView={{ pathLength: 1, opacity: 1 }}
+					viewport={{ once: true }}
+					transition={{ duration: 2.5, ease: "easeInOut" }}
+				/>
+			</svg>
+			{/* Lotus decoration */}
+			<motion.div
+				animate={{ y: [0, -6, 0] }}
+				transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+				className="pointer-events-none absolute right-0 top-0 h-full w-[30%] opacity-50"
+				aria-hidden
+			>
+				<Image
+					src="/assets/images/lotus-cote-droit.webp"
+					alt=""
+					fill
+					sizes="30vw"
+					className="object-contain object-right"
+				/>
+			</motion.div>
+
+			<div className="container-luxe relative z-10 text-center">
+				<Reveal>
+					<h2 className="mx-auto max-w-lg font-display text-xl font-bold leading-[1.1] tracking-tight text-royal sm:text-2xl md:text-3xl">
+						Prête à commencer
+						<br />
+						votre{" "}
+						<span className="text-gradient-gold font-normal italic">
+							transformation
+						</span>{" "}
+						?
 					</h2>
-					<a
-						className="mt-5 inline-block text-lg text-royal hover:underline underline-offset-4"
-						href={`tel:${site.phoneRaw}`}
-					>
-						{site.phone}
-					</a>
-				</div>
-				<div className="flex flex-wrap items-center gap-x-7 gap-y-4 lg:flex-col">
-					<Button
-						external
-						size="lg"
-						href={waLink()}
-						icon={<WhatsAppIcon className="size-5" />}
-					>
-						Réserver sur WhatsApp
-					</Button>
-					<Link
-						className="text-link"
-						prefetch={false}
-						href="/contact#itineraire"
-					>
-						Accès et horaires <ArrowUpRight aria-hidden="true" size={18} />
-					</Link>
-				</div>
-			</Reveal>
-		</section>
+				</Reveal>
+
+				<Reveal delay={0.1}>
+					<p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-slate-ink/70 sm:text-sm">
+						Prenez rendez-vous dès maintenant et laissez-nous prendre soin de
+						vous.
+					</p>
+				</Reveal>
+
+				<Reveal delay={0.2} direction="up">
+					<div className="mt-4">
+						<motion.a
+							href={waLink()}
+							target="_blank"
+							rel="noopener noreferrer"
+							whileHover={{ scale: 1.05, y: -2 }}
+							whileTap={{ scale: 0.97 }}
+							transition={{ type: "spring", stiffness: 400, damping: 18 }}
+							className="animate-pulse-glow inline-flex items-center gap-2 rounded-full bg-gold px-6 py-2.5 font-sans text-[10px] font-bold uppercase tracking-[0.06em] text-royal shadow-gold transition-colors hover:bg-gold-warm sm:px-7 sm:text-xs"
+						>
+							Réserver via WhatsApp
+							<WhatsAppIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+						</motion.a>
+					</div>
+				</Reveal>
+			</div>
+		</Reveal>
 	);
 }

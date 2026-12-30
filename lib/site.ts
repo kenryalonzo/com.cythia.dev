@@ -1,46 +1,37 @@
-const phone = "+237 696 56 57 56";
+/**
+ * Cynthia Cosmétique — site-wide configuration & content.
+ * Source of truth for navigation, contact, and WhatsApp links.
+ */
 
 export const site = {
-	brand: "Cynthia Cosmétique",
-	url: "https://www.cynthiacosmetique.com",
-	phone,
-	phoneRaw: phone.replaceAll(" ", ""),
-	email: "cynthiacosmetique237@gmail.com",
-	address: "Makepe Cour Suprême (Domino Market)",
-	city: "Douala",
-	instagram: "https://www.instagram.com/cynthiacosmetique",
-	facebook: "https://www.facebook.com/p/Cynthia-cosmetique-100069296700084/",
-	tiktok: "https://www.tiktok.com/@cynthia.cosmtique5",
-	linkedin: "https://www.linkedin.com/in/cynthia-cosmetique-7385a2216/",
-	opens: "09:00",
-	closes: "19:00",
+  brand: "Cynthia Cosmétique",
+  baseline:
+    "L'expertise au service de votre peau et de votre beauté naturelle.",
+  phone: "+237 696 56 57 56",
+  phoneRaw: "+237696565756",
+  address: "Makepe Cour Suprême (Domino Market)",
+  city: "Douala",
+  whatsapp: "237696565756", // numéro au format international sans "+"
+  instagram: "https://www.instagram.com/cynthiacosmetique",
+  facebook: "https://www.facebook.com/p/Cynthia-cosmetique-100069296700084/",
+  tiktok: "https://www.tiktok.com/@cynthia.cosmtique5",
+  linkedin: "https://www.linkedin.com/in/cynthia-cosmetique-7385a2216/",
+  hours: {
+    week: "Lundi - Samedi : 09h00 - 19h00",
+    sunday: "Dimanche : Fermé",
+  },
 } as const;
 
-function formatHour(time: string) {
-	const [hours, minutes] = time.split(":");
-	return `${Number(hours)} h${minutes === "00" ? "" : ` ${minutes}`}`;
-}
-export const openingHours = `Du lundi au samedi, de ${formatHour(site.opens)} à ${formatHour(site.closes)}`;
-export const locationQuery = encodeURIComponent(
-	`${site.brand}, ${site.address}, ${site.city}, Cameroun`,
-);
-export const mapLink = `https://www.google.com/maps/search/?api=1&query=${locationQuery}`;
-
-export function pathForProduct<S extends string>(slug: S) {
-	return `/produits/${slug}` as const;
-}
-export const productPath = pathForProduct("lentilles");
-
 export const navLinks = [
-	{ label: "Accueil", href: "/" },
-	{ label: "Nos soins", href: "/prestation" },
-	{ label: "Boutique", href: productPath },
-	{ label: "L’institut", href: "/a-propos" },
-	{ label: "Contact", href: "/contact" },
+  { label: "Accueil", href: "/" },
+  { label: "À propos", href: "/a-propos" },
+  { label: "Prestation", href: "/prestation" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
+/** Builds a wa.me link with a prefilled message. */
 export function waLink(
-	message = "Bonjour Cynthia, je souhaite prendre rendez-vous à l’institut.",
+  message = "Bonjour Cynthia, je souhaite réserver un soin.",
 ) {
-	return `https://wa.me/${site.phoneRaw.slice(1)}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }

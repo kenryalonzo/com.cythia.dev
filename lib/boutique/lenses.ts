@@ -14,6 +14,12 @@ export const lenses = {
 	presentation: "colorblends",
 	brand: "FreshLook",
 	image: visuals.portrait,
+	preview: {
+		url: "/assets/boutique/lentilles-regard-partage.jpg",
+		width: 800,
+		height: 800,
+		alt: "Lentilles de couleur FreshLook chez Cynthia Cosmétique · Portrait illustratif",
+	},
 	visuals,
 	metaTitle: "Lentilles de couleur FreshLook à Douala",
 	version: "colorblends-2026-12-30",
@@ -32,6 +38,12 @@ export const lenses = {
 		{
 			id: "kit",
 			title: "Kit complet",
+			preview: {
+				url: "/assets/boutique/lentilles-coffret-partage.jpg",
+				width: 800,
+				height: 800,
+				alt: "Illustration du kit complet FreshLook chez Cynthia Cosmétique",
+			},
 			unit: "1 kit",
 			duo: "2 kits",
 			price: 6500,
@@ -74,7 +86,6 @@ export const lenses = {
 			title: "Livraison à Douala",
 			fee: 1000,
 			estimated: true,
-			addressRequired: true,
 			info: "Livraison prévue au plus tard le lendemain, le lundi si vous commandez le samedi. Frais et délai à confirmer.",
 			payment: "Paiement à la livraison",
 		},
@@ -83,11 +94,10 @@ export const lenses = {
 			title: "Retrait à l’institut",
 			fee: 0,
 			estimated: false,
-			addressRequired: false,
 			info: "Retrait à Makepe, Cour Suprême (Domino Market), après confirmation de votre créneau.",
 			payment: "Paiement au retrait",
 		},
 	],
 	followUp:
-		"Cynthia vous recontactera sur WhatsApp ou par téléphone pour vérifier le stock et confirmer votre commande.",
+		"Écrivez à Cynthia sur WhatsApp pour connaître les teintes disponibles et discuter de la livraison.",
 } as const satisfies Product;
