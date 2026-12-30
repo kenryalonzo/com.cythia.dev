@@ -15,6 +15,39 @@ import { checkA11y } from "./accessibility";
 const buy = "/api/commandes";
 const staff = "/api/gestion/commandes";
 
+test("Connexion lente, les choix restent bloqués jusqu’à l’activation de la commande", async ({
+	page,
+}) => {
+	let resume = () => {};
+	const pending = new Promise<void>((resolve) => {
+		resume = resolve;
+	});
+	await page.route("**/_next/static/**/*.js", async (route) => {
+		await pending;
+		await route.continue();
+	});
+	try {
+		await page.goto(`${productPath}?formule=kit&quantite=2`, {
+			waitUntil: "commit",
+		});
+		await expect(
+			page.getByRole("button", { name: /Chargement/ }),
+		).toBeDisabled();
+		await expect(
+			page.getByLabel("Choisir une teinte par son nom"),
+		).toBeDisabled();
+		await expect(page.getByText("Chargement…")).toBeVisible();
+	} finally {
+		resume();
+	}
+	const button = page.getByRole("button", { name: /Passer commande/ });
+	await expect(button).toBeEnabled();
+	await expect(button).toContainText("12 000 FCFA");
+	await page.getByLabel("Choisir une teinte par son nom").selectOption("green");
+	await button.click();
+	await expect(page.getByRole("dialog")).toContainText("Green");
+});
+
 test("Achat depuis une publicité, sans redirection ni données personnelles en démo", async ({
 	page,
 }) => {

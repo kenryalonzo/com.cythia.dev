@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { Checkout } from "@/components/boutique/Checkout";
 import { CopyProductLink } from "@/components/boutique/CopyProductLink";
+import { OrderLabel } from "@/components/boutique/ShopControls";
 import { Button } from "@/components/ui/Button";
 import type { Product, Selection, Shop } from "@/lib/boutique/model";
 import { site, waLink } from "@/lib/site";
@@ -113,7 +114,7 @@ export function StandardProduct({
 							onClick={() => dialog.current?.showModal()}
 							icon={<ArrowRight size={18} />}
 						>
-							Passer commande · {price(amount)}
+							<OrderLabel amount={amount} />
 						</Button>
 						{shop.mode === "demo" && (
 							<p className="text-sm text-bronze">

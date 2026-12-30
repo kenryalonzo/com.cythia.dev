@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LensDetails, lensFaqs } from "@/components/boutique/LensDetails";
 import { Lenses } from "@/components/boutique/Lenses";
+import { ShopControls } from "@/components/boutique/ShopControls";
 import { StandardProduct } from "@/components/boutique/StandardProduct";
 import { PageSchema } from "@/components/PageSchema";
 import { availableForSale, getShop } from "@/lib/boutique/catalogue";
@@ -92,7 +93,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
 	const lenses = offer.presentation === "colorblends";
 	return (
 		<>
-			<div className="hero-paper">
+			<ShopControls key={offer.id}>
 				{lenses ? (
 					<Lenses key={offer.id} offer={offer} shop={shop} initial={initial} />
 				) : (
@@ -103,7 +104,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
 						initial={initial}
 					/>
 				)}
-			</div>
+			</ShopControls>
 			{lenses && <LensDetails offer={offer} />}
 			<PageSchema
 				route={productPath}

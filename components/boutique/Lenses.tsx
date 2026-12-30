@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { Checkout } from "@/components/boutique/Checkout";
 import { CopyProductLink } from "@/components/boutique/CopyProductLink";
 import { type Frame, Lookbook } from "@/components/boutique/Lookbook";
+import { OrderLabel } from "@/components/boutique/ShopControls";
 import { Button } from "@/components/ui/Button";
 import type { LensProduct, Selection, Shade, Shop } from "@/lib/boutique/model";
 import { site, waLink } from "@/lib/site";
@@ -252,7 +253,7 @@ export function Lenses({
 							onClick={() => checkout.current?.showModal()}
 							icon={<ArrowRight size={18} />}
 						>
-							Passer commande <span aria-live="polite">· {price(total)}</span>
+							<OrderLabel amount={total} />
 						</Button>
 					) : (
 						<Button
