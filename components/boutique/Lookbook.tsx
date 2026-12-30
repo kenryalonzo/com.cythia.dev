@@ -16,12 +16,12 @@ const frames = [
 	},
 	{
 		id: "simple",
-		label: "Lentilles",
-		alt: "Illustration de deux lentilles aux tons miel et jade",
+		label: "Paire seule",
+		alt: "Boîte violette FreshLook ColorBlends et ses deux lentilles emballées séparément",
 	},
 	{
 		id: "kit",
-		label: "Coffret",
+		label: "Kit complet",
 		alt: "Illustration du kit ouvert avec ses flacons, son étui et ses accessoires",
 	},
 ] as const;
@@ -96,9 +96,9 @@ function Photo({
 					: "inset-0",
 			)}
 		>
-			{frame === "kit" && !large && (
+			{!portrait && !large && (
 				<Image
-					src={visuals.kit}
+					src={visuals[frame]}
 					fill
 					sizes="48px"
 					alt=""
@@ -108,9 +108,9 @@ function Photo({
 			<span
 				className={cn(
 					"absolute inset-0",
-					frame === "kit" &&
+					!portrait &&
 						!large &&
-						"max-md:inset-x-auto max-md:left-1/2 max-md:aspect-square max-md:h-full max-md:-translate-x-1/2 max-md:mask-x-from-65% max-md:mask-x-to-100%",
+						"max-md:inset-x-auto max-md:left-1/2 max-md:aspect-square max-md:h-full max-md:-translate-x-1/2 max-md:mask-x-from-82% max-md:mask-x-to-100%",
 				)}
 			>
 				{portrait && !large && (
@@ -131,8 +131,8 @@ function Photo({
 						onLoad={onLoad}
 						onError={onError}
 						alt={frames.find((item) => item.id === frame)?.alt ?? ""}
-						loading={portrait && !large ? "eager" : "lazy"}
-						fetchPriority={portrait && !large ? "high" : undefined}
+						loading="eager"
+						fetchPriority={large ? undefined : "high"}
 						fill
 						src={visuals[frame]}
 						sizes={
@@ -140,9 +140,9 @@ function Photo({
 								? portrait
 									? "(max-width:768px) 135vw, 1254px"
 									: "(max-width:768px) 92vw, 900px"
-								: "(min-width:1280px) 590px, (min-width:768px) 48vw, 96vw"
+								: "(min-width:1280px) 590px, (min-width:768px) 48vw, 58vw"
 						}
-						className={frame === "kit" ? "object-contain" : "object-cover"}
+						className={portrait ? "object-cover" : "object-contain"}
 					/>
 				</picture>
 				{portrait && <Iris shade={shade} />}
@@ -163,7 +163,7 @@ export function Lookbook({ offer, shade, frame, onChange, choose }: Props) {
 	const zoom = useRef<HTMLDialogElement>(null);
 	const [expanded, setExpanded] = useState(false);
 	const [failed, setFailed] = useState<Frame | null>(null);
-	const [loaded, setLoaded] = useState<Frame[]>(["portrait"]);
+	const [loaded, setLoaded] = useState<Frame[]>([frame]);
 	const displayed = loaded.includes(frame) ? frame : loaded[loaded.length - 1];
 	function step(increment: number) {
 		const shades: readonly Shade[] = offer.shades;
@@ -174,7 +174,11 @@ export function Lookbook({ offer, shade, frame, onChange, choose }: Props) {
 		);
 	}
 	const caption =
-		displayed === "portrait" ? `Simulation · ${shade.label}` : "Illustration";
+		displayed === "portrait"
+			? `Simulation · ${shade.label}`
+			: displayed === "simple"
+				? "Paire seule"
+				: "Kit complet";
 	return (
 		<div className="min-w-0 md:sticky md:top-26">
 			<div className="relative isolate aspect-[1.72] overflow-hidden rounded-2xl bg-cream-deep sm:max-md:aspect-[2] md:aspect-square md:rounded-3xl">
@@ -229,6 +233,11 @@ export function Lookbook({ offer, shade, frame, onChange, choose }: Props) {
 						key={id}
 						type="button"
 						aria-pressed={frame === id}
+						aria-label={
+							id === "portrait"
+								? "Regard · Simuler la teinte"
+								: `${label} · Choisir cette formule`
+						}
 						onClick={() => {
 							setFailed(null);
 							onChange(id);

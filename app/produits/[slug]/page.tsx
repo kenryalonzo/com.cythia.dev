@@ -66,7 +66,9 @@ export async function generateMetadata({
 				// Chaque sélection a son propre aperçu, sans paramètres publicitaires.
 				url: selectionLink(offer.slug, choice),
 				title: `${offer.name} · ${details}`,
-				description: [shades, offer.description].filter(Boolean).join(" · "),
+				description: [shades, format?.contents ?? offer.description]
+					.filter(Boolean)
+					.join(" · "),
 			},
 		}),
 		referrer: "no-referrer",
@@ -96,6 +98,7 @@ function productSchema(offer: Product) {
 							{
 								"@type": "Offer",
 								name: `${format.title} · ${index ? format.duo : format.unit}`,
+								description: format.contents,
 								eligibleQuantity: {
 									"@type": "QuantitativeValue",
 									value: index + 1,

@@ -4,6 +4,7 @@ export type Shade = { id: string; label: string; color: string };
 export type Format = {
 	preview?: ShareImage;
 	duoPreview?: ShareImage;
+	contents?: string;
 	id: string;
 	title: string;
 	price: number;
@@ -30,7 +31,12 @@ type ProductInfo = {
 	followUp: string;
 };
 
-type LensFormat = Format & { duoPrice: number; duo: string };
+type LensFormat = Format & {
+	duoPrice: number;
+	duo: string;
+	contents: string;
+	imageAlt: string;
+};
 export type LensProduct = ProductInfo & {
 	presentation: "colorblends";
 	formats: readonly [LensFormat & { id: "simple" }, LensFormat & { id: "kit" }];

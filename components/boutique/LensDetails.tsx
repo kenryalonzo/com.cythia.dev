@@ -31,52 +31,51 @@ export function lensFaqs(offer: LensProduct) {
 }
 
 export function LensDetails({ offer }: { offer: LensProduct }) {
-	const kit = offer.formats[1];
 	return (
 		<>
 			<section className="section-space bg-ivory" aria-labelledby="coffret">
-				<div className="container-luxe grid items-center gap-8 md:grid-cols-2 md:gap-[8%]">
-					<div className="relative aspect-square overflow-hidden rounded-3xl bg-cream md:order-last">
-						<Image
-							fill
-							alt="Coffret ouvert, étui bicolore, deux fioles de lentilles et accessoires"
-							src={offer.visuals.kit}
-							sizes="(min-width:1280px) 550px, (min-width:768px) 44vw, 92vw"
-							className="object-cover"
-						/>
-						<span className="absolute bottom-4 left-4 rounded-full bg-ivory px-3 py-1.5 text-xs text-royal">
-							Illustration du coffret
-						</span>
+				<div className="container-luxe">
+					<p className="eyebrow">Les deux formules</p>
+					<h2
+						className="mt-4 scroll-mt-32 text-[clamp(2rem,4vw,3.8rem)] text-balance md:scroll-mt-16"
+						id="coffret"
+					>
+						Paire seule ou <em>kit complet ?</em>
+					</h2>
+					<div className="mt-7 grid grid-cols-2 gap-4 sm:gap-8 md:mt-10 lg:gap-[6%]">
+						{offer.formats.map((format) => (
+							<div key={format.id}>
+								<div className="relative aspect-square overflow-hidden rounded-2xl bg-cream md:rounded-3xl">
+									<Image
+										fill
+										alt={format.imageAlt}
+										src={offer.visuals[format.id]}
+										sizes="(min-width:1280px) 565px, 46vw"
+										className="object-contain"
+									/>
+								</div>
+								<div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 sm:mt-6">
+									<h3 className="text-xl sm:text-2xl lg:text-3xl">
+										{format.title}
+									</h3>
+									<p className="text-sm font-semibold text-royal sm:text-base">
+										{price(format.price)}
+									</p>
+								</div>
+								<p
+									id={`contenu-${format.id}`}
+									className="mt-3 border-t border-gold-deep/40 pt-3 text-sm leading-relaxed sm:mt-4 sm:pt-4 sm:text-base"
+								>
+									{format.contents}
+								</p>
+							</div>
+						))}
 					</div>
-					<div>
-						<p className="eyebrow">Le kit complet</p>
-						<h2 className="mt-4 text-[clamp(2.2rem,4vw,3.8rem)]" id="coffret">
-							À l’intérieur <br className="hidden md:block" />
-							<em>du coffret.</em>
-						</h2>
-						<p className="mt-5 max-w-md">
-							Choisissez la paire seule ou retrouvez votre teinte dans le
-							coffret complet, à {price(kit.price)}.
+					<div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+						<p className="text-xs">
+							Visuels illustratifs. La teinte dépend de votre choix.
 						</p>
-						<ul className="mt-6 divide-y divide-gold-deep/30 border-y border-gold-deep/30 text-base text-royal">
-							{[
-								"Une paire de lentilles en fioles individuelles",
-								"Un étui de rangement à deux compartiments",
-								"Deux flacons",
-								"Une pince et un applicateur",
-							].map((item, i) => (
-								<li key={item} className="flex items-baseline gap-5 py-3">
-									<span
-										className="font-display text-sm italic text-bronze"
-										aria-hidden="true"
-									>
-										0{i + 1}
-									</span>
-									{item}
-								</li>
-							))}
-						</ul>
-						<a className="text-link mt-6" href="#choix">
+						<a className="text-link" href="#formule">
 							Choisir ma formule <ArrowUp size={16} aria-hidden="true" />
 						</a>
 					</div>

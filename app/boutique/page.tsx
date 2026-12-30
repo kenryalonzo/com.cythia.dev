@@ -20,8 +20,8 @@ export const metadata = pageMetadata({
 	title: "Boutique beauté à Douala",
 	description,
 	preview: shareImage(
-		"boutique",
-		"La boutique Cynthia Cosmétique à Douala, les lentilles de couleur et leur coffret",
+		"boutique-freshlook",
+		"La boutique Cynthia Cosmétique à Douala, la paire de lentilles en boîte et le kit complet",
 	),
 	keywords: [
 		site.brand,

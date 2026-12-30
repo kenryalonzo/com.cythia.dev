@@ -4,7 +4,7 @@ import type { Product } from "./model";
 const visuals = {
 	mobile: "/assets/boutique/lentilles-portrait-mobile.avif",
 	portrait: "/assets/boutique/lentilles-portrait-douala.webp",
-	simple: "/assets/boutique/duo-lentilles-miel-jade.webp",
+	simple: "/assets/boutique/freshlook-colorblends-paire.webp",
 	kit: "/assets/boutique/freshlook-colorblends-coffret.webp",
 } as const;
 
@@ -21,21 +21,25 @@ export const lenses = {
 	),
 	visuals,
 	metaTitle: "Lentilles de couleur FreshLook à Douala",
-	version: "colorblends-2026-12-30",
+	version: "colorblends-2026-12-30-v2",
 	name: "Lentilles de couleur FreshLook ColorBlends",
 	description:
-		"Douze teintes à découvrir chez Cynthia Cosmétique à Makepe, Douala. Lentilles seules ou en kit complet. Stock vérifié par WhatsApp ou téléphone.",
+		"Douze teintes à découvrir chez Cynthia Cosmétique à Makepe, Douala. Choisissez la paire seule en boîte ou le kit complet avec accessoires.",
 	formats: [
 		{
 			id: "simple",
-			title: "Lentilles seules",
+			title: "Paire seule",
+			contents:
+				"Une boîte contient deux lentilles emballées séparément, sans accessoires.",
+			imageAlt:
+				"Boîte violette FreshLook ColorBlends et ses deux lentilles en emballages individuels",
 			preview: shareImage(
-				"lentilles-paire",
-				"Une paire de lentilles FreshLook ColorBlends",
+				"lentilles-boite",
+				"Une boîte FreshLook ColorBlends et les deux lentilles emballées séparément",
 			),
 			duoPreview: shareImage(
-				"lentilles-duo",
-				"Offre de deux paires de lentilles FreshLook ColorBlends",
+				"lentilles-deux-boites",
+				"Deux boîtes FreshLook ColorBlends, une paire par boîte",
 			),
 			unit: "1 paire",
 			duo: "2 paires",
@@ -45,6 +49,10 @@ export const lenses = {
 		{
 			id: "kit",
 			title: "Kit complet",
+			contents:
+				"Le coffret contient une paire en fioles individuelles, un étui de rangement, deux flacons, une pince et un applicateur.",
+			imageAlt:
+				"Coffret FreshLook ouvert avec les deux fioles, l’étui bicolore, les flacons et les accessoires de pose",
 			preview: shareImage(
 				"lentilles-kit",
 				"Le kit complet FreshLook ColorBlends avec ses accessoires",

@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, ChevronDown } from "lucide-react";
+import { ArrowDown, Check, ChevronDown } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import { type Frame, Lookbook } from "@/components/boutique/Lookbook";
 import { ProductContact } from "@/components/boutique/ProductContact";
@@ -106,7 +107,14 @@ export function Lenses({
 	const second = offer.shades.find((s) => s.id === secondShade);
 	const format =
 		offer.formats.find((f) => f.id === formatId) ?? offer.formats[0];
-	const [frame, setFrame] = useState<Frame>("portrait");
+	// Une publicité ouvre le conditionnement annoncé. Un lien de teinte ouvre la simulation.
+	const [frame, setFrame] = useState<Frame>(
+		initial.format && !initial.shade ? format.id : "portrait",
+	);
+	function chooseFrame(id: Frame) {
+		if (id !== "portrait") setChoice({ ...choice, format: id });
+		setFrame(id);
+	}
 	function setShade(value: Shade) {
 		setChoice({ ...choice, shade: value.id });
 	}
@@ -123,7 +131,7 @@ export function Lenses({
 			<Lookbook
 				offer={offer}
 				frame={frame}
-				onChange={setFrame}
+				onChange={chooseFrame}
 				choose={(next) => {
 					if (previewSecond) setSecond(next);
 					else setShade(next);
@@ -153,9 +161,19 @@ export function Lenses({
 				<p className="mt-1 text-xs leading-relaxed">
 					Rendu indicatif, variable selon la couleur de vos yeux.
 				</p>
-				<fieldset className="mt-4 min-w-0 md:mt-6">
-					<legend className="mb-2 text-sm font-semibold text-royal">
-						Votre formule
+				<fieldset
+					id="formule"
+					aria-labelledby="titre-formule"
+					className="mt-4 min-w-0 scroll-mt-32 md:mt-6 md:scroll-mt-120"
+				>
+					<legend className="mb-2 w-full text-sm font-semibold text-royal">
+						<span id="titre-formule">Votre formule</span>
+						<a
+							href="#coffret"
+							className="float-right -my-2 inline-flex min-h-9 items-center gap-1 rounded text-xs font-medium underline decoration-gold-deep underline-offset-4"
+						>
+							Comparer <ArrowDown size={14} aria-hidden="true" />
+						</a>
 					</legend>
 					<div className="grid grid-cols-2 gap-2.5">
 						{offer.formats.map((item) => (
@@ -166,26 +184,38 @@ export function Lenses({
 									className="peer sr-only"
 									value={item.id}
 									checked={format === item}
-									onChange={() => {
-										setChoice({ ...choice, format: item.id });
-										setFrame(item.id);
+									aria-describedby={`contenu-${item.id}`}
+									onClick={() => {
+										if (item === format) chooseFrame(item.id);
 									}}
+									onChange={() => chooseFrame(item.id)}
 								/>
-								<span className="block h-full rounded-2xl border border-royal/20 bg-ivory/60 px-3 py-2.5 text-royal transition-colors duration-500 hover:border-royal peer-checked:border-royal peer-checked:bg-ivory peer-checked:ring-1 peer-checked:ring-royal peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 sm:px-4 md:max-lg:px-3 lg:py-3">
-									<span className="flex items-center justify-between gap-1 text-[.825rem] font-semibold max-[365px]:text-xs lg:text-sm">
-										{item.title}
-										{item === format && (
-											<Check
-												aria-hidden="true"
-												size={16}
-												strokeWidth={2.3}
-												className="shrink-0 text-royal max-[365px]:hidden"
-											/>
-										)}
+								<span className="flex h-full items-center gap-2 rounded-2xl border border-royal/20 bg-ivory/60 p-2 text-royal transition-colors duration-500 hover:border-royal peer-checked:border-royal peer-checked:bg-ivory peer-checked:ring-1 peer-checked:ring-royal peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 max-[365px]:gap-1.5 max-[365px]:p-1.5 lg:gap-3 lg:pr-4">
+									<span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-cream max-[365px]:size-10 md:max-lg:size-10 lg:size-14">
+										<Image
+											src={offer.visuals[item.id]}
+											alt=""
+											fill
+											sizes="(min-width:1024px) 56px, 48px"
+											className="object-contain"
+										/>
 									</span>
-									<span className="mt-0.5 block text-xs text-slate-ink lg:text-sm">
-										{price(item.price)}
+									<span className="grow">
+										<span className="block text-[.825rem] font-semibold max-[365px]:text-xs lg:text-sm">
+											{item.title}
+										</span>
+										<span className="mt-0.5 block text-xs text-slate-ink lg:text-sm">
+											{price(item.price)}
+										</span>
 									</span>
+									{item === format && (
+										<Check
+											aria-hidden="true"
+											size={16}
+											strokeWidth={2.3}
+											className="shrink-0 max-[410px]:absolute max-[410px]:-top-1 max-[410px]:-right-1 max-[410px]:rounded-full max-[410px]:bg-royal max-[410px]:p-0.5 max-[410px]:text-ivory md:max-lg:hidden"
+										/>
+									)}
 								</span>
 							</label>
 						))}
