@@ -4,6 +4,7 @@
  */
 
 export const site = {
+  url: "https://www.cynthiacosmetique.com",
   brand: "Cynthia Cosmétique",
   baseline:
     "L'expertise au service de votre peau et de votre beauté naturelle.",

@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Navbar } from "@/components/Navbar";
 import { PrestationHero } from "@/components/PrestationHero";
+import { pageMetadata, shareImage } from "@/lib/metadata";
+import { site } from "@/lib/site";
 
 const BeautyUnivers = dynamic(() =>
   import("@/components/BeautyUnivers").then((m) => m.BeautyUnivers),
@@ -33,30 +34,12 @@ const Footer = dynamic(() =>
   import("@/components/Footer").then((m) => m.Footer),
 );
 
-export const metadata: Metadata = {
-	title: "Prestations",
-	description:
-		"Découvrez tous les soins et prestations proposés par Cynthia Cosmétique à Douala : soins du visage, microneedling, microblading, extensions de cils, beauté du regard, massages bien-être, épilation et formations professionnelles.",
-	openGraph: {
-		title: "Prestations · Cynthia Cosmétique",
-		description:
-			"Soins du visage, microneedling, microblading, extensions de cils — Découvrez toute notre gamme de prestations à Douala.",
-		url: "https://cynthiacosmetique.com/prestation",
-		siteName: "Cynthia Cosmétique",
-		locale: "fr_FR",
-		type: "website",
-		images: [
-			{
-				url: "/og-image.jpg",
-				width: 1200,
-				height: 630,
-				alt: "Cynthia Cosmétique — Prestations de beauté haut de gamme à Douala",
-			},
-		],
-	},
-	alternates: {
-		canonical: "https://cynthiacosmetique.com/prestation",
-	},
+export const metadata = pageMetadata({
+  path: "/prestation",
+  title: "Soins et prestations à Douala",
+  description:
+    "Découvrez les soins du visage, la beauté du regard, les massages, l’épilation et les formations de Cynthia Cosmétique à Douala.",
+  preview: shareImage("prestation", "Soin du visage chez Cynthia Cosmétique à Douala"),
   keywords: [
     "prestations beauté Douala",
     "soins visage Douala",
@@ -70,16 +53,16 @@ export const metadata: Metadata = {
     "institut beauté Douala Cameroun",
     "catalogue soins beauté Douala",
   ],
-};
+});
 
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "CollectionPage",
-	"@id": "https://cynthiacosmetique.com/prestation",
+	"@id": `${site.url}/prestation`,
 	name: "Prestations Cynthia Cosmétique",
 	description:
 		"Soins du visage, microneedling, microblading, extensions de cils, massages bien-être, épilation et formations — toute notre gamme de prestations à Douala.",
-	url: "https://cynthiacosmetique.com/prestation",
+	url: `${site.url}/prestation`,
 	mainEntity: {
 		"@type": "ItemList",
 		itemListElement: [

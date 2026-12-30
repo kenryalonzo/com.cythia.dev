@@ -1,7 +1,9 @@
+import type { ShareImage } from "@/lib/metadata";
+
 export type Shade = { id: string; label: string; color: string };
-type Preview = { url: string; alt: string; width: number; height: number };
 export type Format = {
-	preview?: Preview;
+	preview?: ShareImage;
+	duoPreview?: ShareImage;
 	id: string;
 	title: string;
 	price: number;
@@ -24,7 +26,7 @@ type ProductInfo = {
 	metaTitle: string;
 	description: string;
 	image: string;
-	preview?: Preview;
+	preview: ShareImage;
 	followUp: string;
 };
 
@@ -92,6 +94,10 @@ export function displayedSelection(
 		quantity: choice.quantity ?? 1,
 		secondShade: choice.quantity === 2 ? choice.secondShade : undefined,
 	};
+}
+
+export function startingPrice(offer: Product) {
+	return price(Math.min(...offer.formats.map((format) => format.price)));
 }
 
 export function price(amount: number) {

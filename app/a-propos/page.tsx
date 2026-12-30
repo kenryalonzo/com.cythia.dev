@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { AboutHero } from "@/components/AboutHero";
 import { CtaBanner } from "@/components/CtaBanner";
 import { Engagement } from "@/components/Engagement";
@@ -11,31 +10,15 @@ import { MissionVision } from "@/components/MissionVision";
 import { Navbar } from "@/components/Navbar";
 import { OurStory } from "@/components/OurStory";
 import { PhilosophieBanner } from "@/components/PhilosophieBanner";
+import { pageMetadata, shareImage } from "@/lib/metadata";
+import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "À propos",
+export const metadata = pageMetadata({
+  path: "/a-propos",
+  title: "À propos de l’institut à Douala",
   description:
-    "Découvrez Cynthia Cosmétique à Douala : notre histoire, notre fondatrice, nos valeurs et notre expertise en soins du visage, microneedling et beauté du regard. Un institut de beauté haut de gamme dédié à révéler votre éclat naturel.",
-  openGraph: {
-    title: "À propos · Cynthia Cosmétique",
-    description:
-      "Découvrez l'histoire, la mission et l'expertise de Cynthia Cosmétique — institut de beauté premium à Douala spécialisé en soins du visage, microneedling et beauté du regard.",
-    url: "https://cynthiacosmetique.com/a-propos",
-    siteName: "Cynthia Cosmétique",
-    locale: "fr_FR",
-    type: "website",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Cynthia Cosmétique — Institut de beauté haut de gamme à Douala, Cameroun",
-      },
-    ],
-  },
-  alternates: {
-    canonical: "https://cynthiacosmetique.com/a-propos",
-  },
+    "Rencontrez Cynthia, fondatrice de Cynthia Cosmétique. Découvrez son histoire, son approche du soin et les espaces de l’institut à Makepe, Douala.",
+  preview: shareImage("a-propos", "Cynthia, fondatrice de Cynthia Cosmétique à Douala"),
   keywords: [
     "Cynthia Cosmétique",
     "histoire institut beauté Douala",
@@ -47,18 +30,18 @@ export const metadata: Metadata = {
     "expertise beauté Douala",
     "Cynthia fondatrice institut beauté",
   ],
-};
+});
 
 const aboutJsonLd = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  "@id": "https://cynthiacosmetique.com/a-propos",
+  "@id": `${site.url}/a-propos`,
   name: "À propos de Cynthia Cosmétique",
   description:
     "Découvrez l'histoire, la mission et l'expertise de Cynthia Cosmétique — institut de beauté premium à Douala spécialisé en soins du visage, microneedling et beauté du regard.",
-  url: "https://cynthiacosmetique.com/a-propos",
+  url: `${site.url}/a-propos`,
   mainEntity: {
-    "@id": "https://cynthiacosmetique.com/#organisation",
+    "@id": `${site.url}/#organisation`,
   },
 };
 

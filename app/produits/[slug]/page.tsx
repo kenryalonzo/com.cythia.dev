@@ -1,20 +1,25 @@
-import { Phone } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { LensDetails, lensFaqs } from "@/components/boutique/LensDetails";
 import { Lenses } from "@/components/boutique/Lenses";
 import { ShopControls } from "@/components/boutique/ShopControls";
+import { ShopLayout } from "@/components/boutique/ShopLayout";
 import { StandardProduct } from "@/components/boutique/StandardProduct";
-import { productOrigin, productUrl, selectionLink } from "@/lib/boutique/links";
+import {
+	productUrl,
+	selectionLink,
+	shopBreadcrumbs,
+} from "@/lib/boutique/links";
 import {
 	type Product,
+	price,
 	type Query,
 	requestedSelection,
+	startingPrice,
 } from "@/lib/boutique/model";
 import { findProductBySlug } from "@/lib/boutique/products";
-import { navLinks, site } from "@/lib/site";
-import "./produit.css";
+import { pageMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
 
 type Props = {
 	params: Promise<{ slug: string }>;
@@ -31,42 +36,40 @@ export async function generateMetadata({
 	searchParams,
 }: Props): Promise<Metadata> {
 	const offer = await productFrom(params);
-	const url = productUrl(offer.slug);
 	const choice = requestedSelection(offer, await searchParams);
-	const format = offer.formats.find((item) => item.id === choice.format);
-	const preview = format?.preview ?? offer.preview;
-	const images = preview
-		? [
-				{
-					...preview,
-					url: new URL(preview.url, productOrigin).href,
-					type: "image/jpeg",
-				},
-			]
-		: [{ url: new URL(offer.image, productOrigin).href, alt: offer.name }];
-	const title = format?.preview
-		? `${offer.name} · ${format.title}`
-		: offer.name;
+	const format =
+		offer.formats.find((item) => item.id === choice.format) ??
+		(choice.quantity ? offer.formats[0] : undefined);
+	const duo = choice.quantity === 2 && format?.duoPrice !== undefined;
+	const preview =
+		(duo ? format.duoPreview : undefined) ?? format?.preview ?? offer.preview;
+	const shades = [choice.shade, choice.secondShade]
+		.map((id) => offer.shades.find((shade) => shade.id === id)?.label)
+		.filter(Boolean)
+		.join(" et ");
+	let details = `Dès ${startingPrice(offer)}`;
+	if (duo) details = `${format.duo} · ${price(format.duoPrice)}`;
+	else if (format) details = `${format.unit} · ${price(format.price)}`;
 	return {
-		title: offer.metaTitle,
-		description: offer.description,
-		alternates: { canonical: url },
-		referrer: "no-referrer",
-		openGraph: {
-			title,
-			url,
-			type: "website",
-			locale: "fr_CM",
-			siteName: site.brand,
-			description: `${site.brand} · ${site.city}. Échangez avec Cynthia sur WhatsApp.`,
-			images,
-		},
-		twitter: {
-			card: "summary_large_image",
-			title,
+		...pageMetadata({
+			path: productUrl(offer.slug),
+			title: offer.metaTitle,
 			description: offer.description,
-			images,
-		},
+			keywords: [
+				site.brand,
+				offer.name,
+				offer.metaTitle,
+				...offer.formats.map((format) => format.title),
+			],
+			preview,
+			social: {
+				// Chaque sélection a son propre aperçu, sans paramètres publicitaires.
+				url: selectionLink(offer.slug, choice),
+				title: `${offer.name} · ${details}`,
+				description: [shades, offer.description].filter(Boolean).join(" · "),
+			},
+		}),
+		referrer: "no-referrer",
 	};
 }
 
@@ -83,7 +86,7 @@ function productSchema(offer: Product) {
 		image: (offer.presentation === "colorblends"
 			? [offer.image, offer.visuals.kit, offer.visuals.simple]
 			: [offer.image]
-		).map((path) => new URL(path, productOrigin).href),
+		).map((path) => new URL(path, site.url).href),
 		color: offer.shades.length ? offer.shades.map((s) => s.label) : undefined,
 		offers: offer.formats.flatMap((format) =>
 			[format.price, format.duoPrice].flatMap((amount, index) =>
@@ -104,7 +107,7 @@ function productSchema(offer: Product) {
 									quantity: index + 1,
 								}),
 								seller: {
-									"@id": "https://cynthiacosmetique.com/#organisation",
+									"@id": `${site.url}/#organisation`,
 								},
 							},
 						],
@@ -121,6 +124,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
 		"@context": "https://schema.org",
 		"@graph": [
 			productSchema(offer),
+			shopBreadcrumbs(offer),
 			...(lenses
 				? [
 						{
@@ -136,79 +140,15 @@ export default async function ProductPage({ params, searchParams }: Props) {
 		],
 	};
 	return (
-		<div className="product-page">
-			<a
-				href="#produit"
-				className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-ivory focus:p-3"
-			>
-				Aller au produit
-			</a>
-			<header className="absolute inset-x-0 top-0 z-20">
-				<div className="container-luxe flex h-18 items-center justify-between gap-4 lg:h-22">
-					<a
-						href="/"
-						className="relative block h-14 w-21 overflow-hidden rounded-xl lg:h-16 lg:w-25"
-						aria-label="Cynthia Cosmétique, accueil"
-					>
-						<Image
-							alt=""
-							src="/cynthia-logo.svg"
-							unoptimized
-							fill
-							className="scale-[1.51] object-cover object-[center_43%]"
-						/>
-					</a>
-					<nav
-						className="hidden items-center gap-10 text-xs font-medium uppercase tracking-[0.08em] text-royal lg:flex"
-						aria-label="Navigation principale"
-					>
-						{navLinks.map((item) => (
-							<a
-								key={item.href}
-								href={item.href}
-								className="py-3 hover:underline hover:underline-offset-8"
-							>
-								{item.label}
-							</a>
-						))}
-					</nav>
-					<a
-						href={`tel:${site.phoneRaw}`}
-						className="inline-flex min-h-11 items-center gap-2 rounded-full border border-royal/50 px-5 text-xs font-semibold uppercase tracking-[0.06em] text-royal hover:bg-gold-soft"
-					>
-						<Phone aria-hidden="true" size={16} /> Appeler
-						<span className="sr-only"> l’institut</span>
-					</a>
-				</div>
-			</header>
-			<main id="produit" tabIndex={-1}>
-				<ShopControls key={JSON.stringify([offer.id, initial])}>
-					{lenses ? (
-						<Lenses offer={offer} initial={initial} />
-					) : (
-						<StandardProduct offer={offer} initial={initial} />
-					)}
-				</ShopControls>
-				{lenses && <LensDetails offer={offer} />}
-			</main>
-			<footer className="container-luxe flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-royal">
-				<a href="/" className="text-link">
-					Cynthia Cosmétique
-				</a>
-				<p>
-					{site.address}, {site.city}
-				</p>
-				<a href={`tel:${site.phoneRaw}`} className="py-3 font-semibold">
-					{site.phone}
-				</a>
-			</footer>
-			<script
-				type="application/ld+json"
-				/* biome-ignore lint/security/noDangerouslySetInnerHtml: JSON du catalogue, balises échappées */
-				dangerouslySetInnerHTML={{
-					__html: JSON.stringify(graph).replaceAll("<", "\\u003c"),
-				}}
-			/>
-		</div>
+		<ShopLayout section="produit" graph={graph}>
+			<ShopControls key={JSON.stringify([offer.id, initial])}>
+				{lenses ? (
+					<Lenses offer={offer} initial={initial} />
+				) : (
+					<StandardProduct offer={offer} initial={initial} />
+				)}
+			</ShopControls>
+			{lenses && <LensDetails offer={offer} />}
+		</ShopLayout>
 	);
 }

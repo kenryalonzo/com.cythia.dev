@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
+import { homeMetadata } from "@/lib/metadata";
 
 const SkinConcerns = dynamic(() =>
 	import("@/components/SkinConcerns").then((m) => m.SkinConcerns),
@@ -26,15 +26,7 @@ const Footer = dynamic(() =>
 	import("@/components/Footer").then((m) => m.Footer),
 );
 
-export const metadata: Metadata = {
-	title: "Accueil",
-	alternates: {
-		canonical: "https://cynthiacosmetique.com",
-	},
-	openGraph: {
-		url: "https://cynthiacosmetique.com",
-	},
-};
+export const metadata = homeMetadata;
 
 const faqJsonLd = {
 	"@context": "https://schema.org",

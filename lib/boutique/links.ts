@@ -1,8 +1,14 @@
-import type { Selection } from "./model";
+import { site } from "@/lib/site";
+import type { Product, Selection } from "./model";
 
-export const productOrigin = "https://www.cynthiacosmetique.com";
+export const shopPath = "/boutique";
+
+export function productPath(slug: string) {
+	return `/produits/${encodeURIComponent(slug)}`;
+}
+
 export function productUrl(slug: string) {
-	return new URL(`/produits/${encodeURIComponent(slug)}`, productOrigin).href;
+	return new URL(productPath(slug), site.url).href;
 }
 
 // Partir de l’URL canonique pour exclure les identifiants de clic et les coordonnées.
@@ -15,4 +21,21 @@ export function selectionLink(slug: string, selection: Partial<Selection>) {
 	if (selection.quantity === 2 && selection.secondShade)
 		link.searchParams.set("teinte2", selection.secondShade);
 	return link.href;
+}
+
+export function shopBreadcrumbs(product?: Product) {
+	const pages = [
+		{ name: "Accueil", item: new URL("/", site.url).href },
+		{ name: "Boutique", item: new URL(shopPath, site.url).href },
+	];
+	if (product)
+		pages.push({ name: product.name, item: productUrl(product.slug) });
+	return {
+		"@type": "BreadcrumbList",
+		itemListElement: pages.map((page, index) => ({
+			"@type": "ListItem",
+			position: index + 1,
+			...page,
+		})),
+	};
 }

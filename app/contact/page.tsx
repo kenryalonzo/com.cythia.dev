@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { BookingBanner } from "@/components/BookingBanner";
 import { ContactSection } from "@/components/ContactForm";
 import { Footer } from "@/components/Footer";
@@ -6,31 +5,15 @@ import { MapLocationSection } from "@/components/MapLocationSection";
 import { Navbar } from "@/components/Navbar";
 import { WhyContactSection } from "@/components/WhyContactSection";
 import { Reveal } from "@/components/ui/Reveal";
+import { pageMetadata, shareImage } from "@/lib/metadata";
+import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact et rendez-vous à Douala",
   description:
-    "Découvrez l'univers de Cynthia Cosmétique à Douala. Venez à la rencontre de notre fondatrice et de notre équipe pour partager notre histoire, nos valeurs et notre expertise haut de gamme (soins du visage, microneedling, beauté du regard).",
-  openGraph: {
-    title: "Contact · Cynthia Cosmétique",
-    description:
-      "Découvrez l'univers de Cynthia Cosmétique à Douala. Venez à la rencontre de notre fondatrice et de notre équipe pour partager notre histoire, nos valeurs et notre expertise haut de gamme (soins du visage, microneedling, beauté du regard).",
-    url: "https://cynthiacosmetique.com/contact",
-    siteName: "Cynthia Cosmétique",
-    locale: "fr_FR",
-    type: "website",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Cynthia Cosmétique — Institut de beauté haut de gamme à Douala, Cameroun",
-      },
-    ],
-  },
-  alternates: {
-    canonical: "https://cynthiacosmetique.com/contact",
-  },
+    "Retrouvez Cynthia Cosmétique à Makepe, Cour Suprême, près de Domino Market. Consultez les horaires et prenez rendez-vous par téléphone ou sur WhatsApp.",
+  preview: shareImage("contact", "Entrée de l’institut Cynthia Cosmétique à Makepe, Douala"),
   keywords: [
     "Cynthia Cosmétique",
     "contact institut beauté Douala",
@@ -42,18 +25,18 @@ export const metadata: Metadata = {
     "adresse Makepe Douala",
     "soins peau Douala contact",
   ],
-};
+});
 
 const contactJsonLd = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
-  "@id": "https://cynthiacosmetique.com/contact",
+  "@id": `${site.url}/contact`,
   name: "Contact — Cynthia Cosmétique",
   description:
     "Contactez Cynthia Cosmétique à Douala pour prendre rendez-vous ou obtenir un devis personnalisé.",
-  url: "https://cynthiacosmetique.com/contact",
+  url: `${site.url}/contact`,
   mainEntity: {
-    "@id": "https://cynthiacosmetique.com/#organisation",
+    "@id": `${site.url}/#organisation`,
   },
 };
 

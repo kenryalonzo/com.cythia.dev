@@ -56,7 +56,7 @@
 .product-page .ring-bronze {
 	--tw-ring-color: var(--color-bronze);
 }
-.product-page .container-luxe {
+.product-page .container-luxe:not(ul) {
 	padding-inline: clamp(1.25rem, 5vw, 2.5rem);
 }
 .product-page :is(h1, h2, h3) em {

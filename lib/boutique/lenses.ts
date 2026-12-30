@@ -1,3 +1,4 @@
+import { shareImage } from "@/lib/metadata";
 import type { Product } from "./model";
 
 const visuals = {
@@ -14,12 +15,10 @@ export const lenses = {
 	presentation: "colorblends",
 	brand: "FreshLook",
 	image: visuals.portrait,
-	preview: {
-		url: "/assets/boutique/lentilles-regard-partage.jpg",
-		width: 800,
-		height: 800,
-		alt: "Lentilles de couleur FreshLook chez Cynthia Cosmétique · Portrait illustratif",
-	},
+	preview: shareImage(
+		"lentilles",
+		"Lentilles de couleur FreshLook chez Cynthia Cosmétique · Portrait illustratif",
+	),
 	visuals,
 	metaTitle: "Lentilles de couleur FreshLook à Douala",
 	version: "colorblends-2026-12-30",
@@ -30,6 +29,14 @@ export const lenses = {
 		{
 			id: "simple",
 			title: "Lentilles seules",
+			preview: shareImage(
+				"lentilles-paire",
+				"Une paire de lentilles FreshLook ColorBlends",
+			),
+			duoPreview: shareImage(
+				"lentilles-duo",
+				"Offre de deux paires de lentilles FreshLook ColorBlends",
+			),
 			unit: "1 paire",
 			duo: "2 paires",
 			price: 3000,
@@ -38,12 +45,14 @@ export const lenses = {
 		{
 			id: "kit",
 			title: "Kit complet",
-			preview: {
-				url: "/assets/boutique/lentilles-coffret-partage.jpg",
-				width: 800,
-				height: 800,
-				alt: "Illustration du kit complet FreshLook chez Cynthia Cosmétique",
-			},
+			preview: shareImage(
+				"lentilles-kit",
+				"Le kit complet FreshLook ColorBlends avec ses accessoires",
+			),
+			duoPreview: shareImage(
+				"lentilles-kits",
+				"Deux kits complets FreshLook ColorBlends avec leurs accessoires",
+			),
 			unit: "1 kit",
 			duo: "2 kits",
 			price: 6500,
