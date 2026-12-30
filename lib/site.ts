@@ -26,6 +26,7 @@ export const navLinks = [
   { label: "Accueil", href: "/" },
   { label: "À propos", href: "/a-propos" },
   { label: "Prestation", href: "/prestation" },
+  { label: "Boutique", href: "/produits/lentilles" },
   { label: "Contact", href: "/contact" },
 ] as const;
 
