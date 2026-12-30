@@ -1,7 +1,7 @@
 import { site } from "@/lib/site";
 import type { Product, Selection } from "./model";
 
-export const shopPath = "/boutique";
+export const shopPath = site.shopPath;
 
 export function productPath(slug: string) {
 	return `/produits/${encodeURIComponent(slug)}`;

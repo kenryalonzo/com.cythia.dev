@@ -5,6 +5,7 @@
 
 export const site = {
   url: "https://www.cynthiacosmetique.com",
+  shopPath: "/boutique",
   brand: "Cynthia Cosmétique",
   baseline:
     "L'expertise au service de votre peau et de votre beauté naturelle.",
@@ -27,7 +28,7 @@ export const navLinks = [
   { label: "Accueil", href: "/" },
   { label: "À propos", href: "/a-propos" },
   { label: "Prestation", href: "/prestation" },
-  { label: "Boutique", href: "/produits/lentilles" },
+  { label: "Boutique", href: site.shopPath },
   { label: "Contact", href: "/contact" },
 ] as const;
 
