@@ -1,250 +1,168 @@
-"use client";
-
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { useRef } from "react";
+import Link from "next/link";
+import { Lotus } from "@/components/ui/Brand";
 import { Button } from "@/components/ui/Button";
-import { Filaments } from "@/components/ui/Filaments";
-import { Stars } from "@/components/ui/Stars";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { waLink } from "@/lib/site";
+import mobilePortrait from "@/public/assets/images/hero-right-image-mobile.webp";
 
-const avatars = [
-	{ src: "/assets/images/person1.jpg", alt: "Cliente satisfaisante" },
-	{ src: "/assets/images/person02.jpg", alt: "Cliente satisfaite" },
-	{ src: "/assets/images/person3.jpg", alt: "Cliente satisfaite" },
-];
+const mobileScreen = "(max-width: 34rem)";
+
+function Seal() {
+	return (
+		<Link
+			href="/a-propos"
+			prefetch={false}
+			aria-label="Cynthia Cosmétique Douala, découvrir l’institut"
+			className="group absolute bottom-6 right-[max(4%,(100%-84rem)/2)] z-10 grid size-[5.5rem] place-items-center rounded-full bg-ivory/85 text-royal md:bottom-10 md:size-27 lg:size-32"
+		>
+			<svg
+				aria-hidden="true"
+				viewBox="0 0 120 120"
+				className="hero-seal absolute inset-0 size-full fill-current"
+			>
+				<defs>
+					<path id="seal" d="M60 60m-45,0a45,45 0 1,1 90,0a45,45 0 1,1 -90,0" />
+				</defs>
+				<text fontSize="9.6" fontWeight="500" letterSpacing="1.9">
+					<textPath href="#seal" textAnchor="middle" startOffset="25%">
+						CYNTHIA COSMÉTIQUE{" "}
+					</textPath>
+					<textPath href="#seal" textAnchor="middle" startOffset="75%">
+						DOUALA
+					</textPath>
+				</text>
+				<g className="fill-gold-deep">
+					<path d="m17 78 1.6 4.1 4.1 1.6-4.1 1.5L17 89l-1.6-3.8-4.1-1.5 4.1-1.6z" />
+					<path d="m103 78 1.6 4.1 4.1 1.6-4.1 1.5-1.6 3.8-1.6-3.8-4.1-1.5 4.1-1.6z" />
+				</g>
+			</svg>
+			<Lotus className="w-[43%] text-gold-deep transition-transform duration-700 ease-luxe group-hover:scale-110" />
+		</Link>
+	);
+}
 
 export function Hero() {
-	const ref = useRef<HTMLElement>(null);
-	const { scrollYProgress } = useScroll({
-		target: ref,
-		offset: ["start start", "end start"],
-	});
-	const portraitY = useTransform(scrollYProgress, [0, 1], [0, 40]);
-	const haloScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
-
 	return (
 		<section
 			id="accueil"
-			ref={ref}
-			className="relative overflow-hidden bg-ivory lg:min-h-[500px] lg:h-[90vh]"
+			aria-labelledby="titre-accueil"
+			className="hero-paper relative isolate overflow-hidden"
 		>
-			<div
-				aria-hidden
-				className="bg-hero-halo absolute inset-0"
-			/>
-			<Filaments intensity="subtle" />
-
-			<div className="container-luxe relative z-10 pb-6 pt-24 md:pt-20 lg:flex lg:h-full lg:flex-col">
-				<div className="grid grid-cols-[1fr_1.1fr] items-start gap-3 md:gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-8 xl:gap-10">
-					{/* Colonne texte */}
-					<div className="flex flex-col gap-2 md:gap-4 lg:self-start">
-						<motion.span
-							initial={{ opacity: 0, y: 16 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.6 }}
-							className="eyebrow hidden items-center gap-2.5 sm:inline-flex"
-						>
-							<span className="h-px w-8 bg-gold-deep/60" aria-hidden />
-							L&apos;expertise au service de votre peau
-						</motion.span>
-
-						<motion.h1
-							initial={{ opacity: 0, y: 24 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{
-								duration: 0.8,
-								delay: 0.08,
-								ease: [0.22, 1, 0.36, 1],
-							}}
-							className="font-display text-xl font-bold leading-[1.08] tracking-tight text-royal sm:text-2xl md:text-4xl lg:text-6xl xl:text-[4rem]"
-						>
-							Révélez la meilleure version de votre{" "}
-							<span className="text-gradient-gold">peau.</span>
-						</motion.h1>
-
-						<motion.p
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.7, delay: 0.2 }}
-							className="max-w-md text-xs leading-relaxed text-slate-ink sm:text-sm md:text-base lg:text-lg"
-						>
-							Soins experts, microneedling, beauté du regard et accompagnement
-							personnalisé à Douala.
-						</motion.p>
-
-						<motion.div
-							initial={{ opacity: 0, y: 18 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.7, delay: 0.44 }}
-							className="mt-4 flex flex-wrap items-center gap-2 sm:gap-3"
-						>
-							<div className="flex -space-x-2 sm:-space-x-3">
-								{avatars.slice(0, 1).map((a) => (
-									<span
-										key={a.src}
-										className="relative inline-block h-6 w-6 overflow-hidden rounded-full ring-2 ring-ivory shadow-soft sm:h-9 sm:w-9 lg:h-11 lg:w-11"
-									>
-										<Image
-											src={a.src}
-											alt={a.alt}
-											fill
-											sizes="24px"
-											className="object-cover"
-										/>
-									</span>
-								))}
-								{avatars.slice(1).map((a) => (
-									<span
-										key={a.src}
-										className="relative hidden overflow-hidden rounded-full ring-2 ring-ivory shadow-soft sm:inline-block h-9 w-9 lg:h-11 lg:w-11"
-									>
-										<Image
-											src={a.src}
-											alt={a.alt}
-											fill
-											sizes="36px"
-											className="object-cover"
-										/>
-									</span>
-								))}
-							</div>
-							<div className="flex flex-col gap-0.5">
-								<span className="font-display text-[10px] font-semibold text-royal sm:text-sm lg:text-lg">
-									+500 clientes satisfaites
-								</span>
-								<Stars
-									className="scale-[0.4] origin-left sm:scale-75 lg:scale-100"
-									size={10}
-								/>
-							</div>
-						</motion.div>
-					</div>
-
-					{/* Colonne portrait */}
-					<motion.div
-						initial={{ opacity: 0, scale: 0.96 }}
-						animate={{ opacity: 1, scale: 1 }}
-						transition={{
-							duration: 0.9,
-							delay: 0.15,
-							ease: [0.22, 1, 0.36, 1],
-						}}
-						className="relative w-full max-w-[180px] sm:max-w-[240px] md:max-w-[300px] lg:max-w-sm lg:translate-x-6"
-					>
-						<motion.div
-							style={{ scale: haloScale }}
-							className="absolute -inset-4 -z-10 rounded-[2rem] blur-xl sm:-inset-6 sm:rounded-[2.5rem] sm:blur-2xl"
-							aria-hidden
-						>
-							<div className="h-full w-full rounded-[2.5rem] bg-gradient-to-tr from-gold/30 via-gold-soft/50 to-royal-soft/20" />
-						</motion.div>
-
-						<div
-							aria-hidden
-							className="absolute -inset-2 rounded-full border border-gold/15 opacity-60 sm:-inset-3 sm:border-2"
-						/>
-
-						<motion.div
-							style={{ y: portraitY }}
-							className="relative aspect-[3/4] w-full overflow-hidden rounded-[1.2rem] shadow-lift ring-1 ring-white/70 sm:aspect-[4/5] sm:rounded-[1.8rem] lg:rounded-[2rem] lg:ring-2"
-						>
-							<Image
-								src="/assets/visage-hero.webp"
-								alt="Femme recevant un soin du visage expert chez Cynthia Cosmétique"
-								fill
-								priority
-								sizes="(min-width: 1024px) 480px, (min-width: 640px) 300px, 180px"
-								className="object-cover"
-							/>
-							<div
-								aria-hidden
-								className="bg-portrait-overlay pointer-events-none absolute inset-0"
-							/>
-						</motion.div>
-
-						<motion.div
-							initial={{ opacity: 0, y: 18 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.6, delay: 0.7 }}
-							className="absolute -bottom-3 -left-1 rounded-lg bg-ivory/95 p-1.5 shadow-card backdrop-blur ring-1 ring-slate-line/50 sm:-bottom-4 sm:-left-2 sm:rounded-xl sm:p-2.5 lg:-bottom-5 lg:-left-5 lg:rounded-2xl lg:p-4"
-						>
-							<div className="flex items-center gap-1.5 sm:gap-2.5 lg:gap-3">
-								<span className="relative flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ring-gold/30 sm:h-9 sm:w-9 lg:h-10 lg:w-10">
-									<Image
-										src="/assets/images/soin-expert.jpg"
-										alt="Soin expert"
-										fill
-										sizes="24px"
-										className="object-cover"
+			<div className="container-luxe relative z-10 pointer-events-none flex flex-col justify-center pt-27 md:min-h-[clamp(39rem,min(96svh,64vw),57rem)] md:py-28 lg:pt-32 lg:pb-28">
+				<div className="pointer-events-auto w-fit max-w-full md:max-w-[46%] xl:max-w-[50%]">
+					<p className="eyebrow">Institut de beauté à Douala</p>
+					<h1 id="titre-accueil" className="hero-title mt-4 md:mt-6">
+						L’art du soin, <br />
+						<em>
+							l’éclat de{" "}
+							<span className="relative inline-block">
+								soi.
+								<svg
+									aria-hidden="true"
+									className="absolute -bottom-[0.18em] -left-[10%] h-[0.22em] w-[125%] overflow-visible fill-none stroke-gold-deep"
+									viewBox="0 0 172 22"
+									preserveAspectRatio="none"
+								>
+									<path
+										className="signature"
+										pathLength="1"
+										d="M2 18C46 6 110 0 167 4C132 5 79 11 58 19"
+										strokeWidth="1.8"
+										strokeLinecap="round"
 									/>
+								</svg>
+							</span>
+						</em>
+					</h1>
+					<div className="hero-intro">
+						<p className="mt-7 max-w-[26rem] text-pretty text-base leading-[1.7] md:mt-9 xl:max-w-[30rem] xl:text-lg">
+							À Makepe, Cynthia Cosmétique vous accueille pour vos soins du
+							visage, le microneedling et la beauté du regard.
+						</p>
+						<div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 lg:gap-x-8 md:mt-9">
+							<Button
+								href="#soins-phares"
+								size="lg"
+								className="min-h-12 gap-2 px-4 text-[0.68rem] sm:px-4 lg:min-h-14 lg:gap-4 lg:px-7 lg:text-xs"
+								icon={<ArrowDownRight size={18} strokeWidth={1.7} />}
+							>
+								<span>
+									<span className="max-[360px]:sr-only">Découvrir </span>nos
+									soins
 								</span>
-								<div className="leading-tight">
-									<p className="font-display text-[10px] font-semibold text-royal sm:text-sm lg:text-base">
-										Soins experts
-									</p>
-									<p className="text-[8px] text-slate-soft sm:text-[11px] lg:text-xs">
-										à Douala
-									</p>
-								</div>
-							</div>
-						</motion.div>
-					</motion.div>
+							</Button>
+							<Link
+								className="text-link text-[0.68rem] lg:text-xs"
+								href="/a-propos"
+								prefetch={false}
+							>
+								L’institut <ArrowUpRight size={16} aria-hidden="true" />
+							</Link>
+						</div>
+					</div>
 				</div>
-
-				{/* CTA centré sous les deux colonnes */}
-				<motion.div
-					initial={{ opacity: 0, y: 20 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.7, delay: 0.32 }}
-					className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start lg:-mt-24"
+				<a
+					href="#soins-visage"
+					aria-label="Défiler vers notre philosophie"
+					className="group pointer-events-auto absolute bottom-9 hidden w-fit items-center gap-4 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-royal md:inline-flex"
 				>
-					<Button
-						href={waLink()}
-						external
-						size="lg"
-						className="animate-pulse-glow px-10 py-5 text-sm font-bold shadow-gold hover:shadow-lift"
-						icon={<WhatsAppIcon className="h-4 w-4" />}
-					>
-						Réserver maintenant
-					</Button>
-					<Button
-						href="/prestation"
-						variant="outline-gold"
-						size="lg"
-						className="hidden sm:inline-flex"
-					>
-						Découvrir nos soins
-					</Button>
-				</motion.div>
+					<span className="grid size-11 place-items-center rounded-full border border-gold-deep/65 transition-colors duration-500 group-hover:bg-gold-soft">
+						<ArrowDown
+							aria-hidden="true"
+							size={18}
+							strokeWidth={1.4}
+							className="transition-transform duration-500 ease-luxe group-hover:translate-y-1"
+						/>
+					</span>
+					Défiler
+				</a>
 			</div>
-
-			<motion.a
-				href="#soins-visage"
-				aria-label="Faire défiler vers le bas"
-				initial={{ opacity: 0 }}
-				animate={{ opacity: 1 }}
-				transition={{ delay: 1, duration: 0.6 }}
-				className="absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-gold-deep lg:flex lg:bottom-16 lg:right-6 lg:left-auto lg:translate-x-0"
+			<div
+				className="hero-portrait pointer-events-none -z-10"
+				aria-hidden="true"
 			>
-				<span className="animate-pulse-glow text-[0.6rem] font-semibold uppercase tracking-[0.2em] lg:text-[0.65rem]">
-					Découvrir
-				</span>
-				<span className="relative flex h-8 w-5 items-start justify-center rounded-full border border-gold/50 p-1 shadow-gold lg:h-10 lg:w-6">
-					<motion.span
-						animate={{
-							y: [0, 10, 0],
-							opacity: [1, 0.2, 1],
-							scale: [1, 0.7, 1],
-						}}
-						transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
-						className="h-1.5 w-1.5 rounded-full bg-gold"
+				<svg
+					aria-hidden="true"
+					viewBox="0 0 700 700"
+					className="absolute left-[17%] top-[11%] w-[77%] overflow-visible text-gold-deep md:left-[19%] md:top-[10%] md:w-[66%]"
+					fill="none"
+				>
+					<circle
+						cx="350"
+						cy="350"
+						r="349"
+						stroke="currentColor"
+						strokeOpacity=".58"
+						strokeWidth=".8"
 					/>
-				</span>
-				<ChevronDown size={12} className="animate-pulse-glow lg:size-[14px]" />
-			</motion.a>
+					<path
+						d="M98 89Q100 108 119 110Q100 112 98 131Q96 112 77 110Q96 108 98 89Z"
+						fill="currentColor"
+					/>
+				</svg>
+				{/* Le préchargement sans condition de l’image de bureau doublerait le transfert sur mobile. */}
+				<link
+					rel="preload"
+					as="image"
+					href={mobilePortrait.src}
+					media={mobileScreen}
+					fetchPriority="high"
+				/>
+				<picture className="absolute inset-0">
+					<source media={mobileScreen} srcSet={mobilePortrait.src} />
+					<Image
+						src="/assets/images/hero-right-image.webp"
+						alt=""
+						loading="eager"
+						fetchPriority="high"
+						quality={85}
+						fill
+						sizes="(min-width: 768px) min(93vw, 1400px), 121vw"
+						className="origin-bottom object-cover object-[53%_bottom] md:object-[30%_22%]"
+					/>
+				</picture>
+			</div>
+			<Seal />
 		</section>
 	);
 }

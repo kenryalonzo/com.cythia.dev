@@ -1,150 +1,58 @@
-<div align="center">
-
 # Cynthia Cosmétique
 
-**L'expertise au service de votre peau et de votre beauté naturelle.**
+Site de l’institut de beauté de Makepe, à Douala. La visite mène de la découverte du soin à une demande de rendez-vous, sur téléphone comme sur ordinateur.
 
-Site vitrine premium pour un institut de beauté haut de gamme basé à Douala, Cameroun.
+[Accueil](https://www.cynthiacosmetique.com/) · [Lentilles de couleur](https://www.cynthiacosmetique.com/produits/lentilles) · [Aperçu de partage](public/cynthia-douala.jpg)
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?logo=tailwindcss)](https://tailwindcss.com)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)](https://typescriptlang.org)
+## Lancer le projet
 
-</div>
+Next.js 16 avec App Router, React 19, TypeScript strict, Tailwind CSS 4 et Framer Motion. Les polices Playfair Display et Inter sont fournies par Fontsource et servies localement. Utiliser Node.js 24 et npm. Le suivi des commandes utilise le module intégré `node:sqlite`.
 
----
-
-![Hero Section — Cynthia Cosmétique](public/assets/images/capture-hero-section.png)
-
----
-
-## ✨ Fonctionnalités
-
-- **Design premium** — Charte graphique soignée (or luxury, bleu royal, ivoire)
-- **Animations fluides** — Framer Motion avec easing luxe `cubic-bezier(0.22, 1, 0.36, 1)`
-- **Chargement intelligent** — Code splitting dynamique, animations de loading en cascade
-- **Responsive** — Mobile-first, adapté à tous les écrans
-- **Accessibilité** — Labels ARIA, `:focus-visible`, `prefers-reduced-motion`
-- **SEO** — Metadata, Open Graph, JSON-LD structuré (BeautySalon)
-- **Léger** — Zéro dépendance inutile, bundle optimisé
-
-## 🛠 Stack technique
-
-| Technologie | Rôle |
-|---|---|
-| Next.js 16 | Framework React (App Router, Turbopack) |
-| React 19 | UI library |
-| Tailwind CSS v4 | Styling (design tokens via `@theme`) |
-| Framer Motion | Animations & interactions |
-| TypeScript 5 | Typage statique |
-| Biome | Lint & format |
-| Lucide React | Iconographie |
-
-## 🚀 Démarrage rapide
-
-```bash
-# Cloner le dépôt
-git clone https://github.com/votre-user/cynthia.git
-cd cynthia
-
-# Installer les dépendances
-npm install
-
-# Lancer le serveur de développement
+```sh
+npm ci
 npm run dev
 ```
 
-Ouvrir [http://localhost:3000](http://localhost:3000).
+Ouvrir [localhost:3000](http://localhost:3000). Aucune clé de service externe n’est nécessaire pour afficher les pages.
 
-## 📦 Scripts disponibles
+## Vérifier la version de production
 
-```bash
-npm run dev       # Serveur de développement (Turbopack)
-npm run build     # Build de production
-npm run start     # Lancer le build de production
-npm run lint      # Vérifier le code (Biome)
-npm run lint:fix  # Corriger automatiquement
-npm run format    # Formater le code
+```sh
+npm run lint
+npm run build
+npm test
 ```
 
-## 🎨 Charte graphique
+Playwright utilise `CHROMIUM_PATH` si défini, puis `/usr/bin/chromium` si disponible. À défaut, installer Chromium avec `npx playwright install chromium`. Les tests lancent quatre serveurs isolés sur les ports 3214 à 3217. Les redirections de commande sont interceptées dans Chromium. Les essais de stockage utilisent des bases temporaires, avec les envois externes désactivés. Reconstruire le site avant les tests après un changement de code. Pour consulter la version compilée hors tests, utiliser `npm run start`.
 
-### Palette
+## Parcours
 
-| Rôle | HEX | Usage |
-|---|---|---|
-| Bleu Royal | `#093485` | Structure, titres, navigation |
-| Or Luxury | `#FDCF02` | Accent, CTA, highlights (≤10%) |
-| Or Profond | `#C9A227` | Texte doré sur fond clair |
-| Ivoire | `#FAFAF8` | Fond principal |
-| Crème | `#F7F3EA` | Sections chaudes, cartes |
-| Ardoise | `#4A5568` | Corps de texte |
+| Page | Contenu |
+| --- | --- |
+| `/` | Philosophie du soin, sélection, suivi, témoignages, questions et contact |
+| `/prestation` | Six rubriques, liens directs vers les prestations et programmes de formation |
+| `/produits/lentilles` | Sélection, photos, calcul des lots et redirection WhatsApp par défaut |
+| `/produits/[slug]` | Adresse stable des autres produits inscrits au catalogue |
+| `/gestion/commandes` | Suivi de l’équipe avec clé privée, à configurer |
+| `/a-propos` | Cynthia, histoire de l’institut, expertise et galerie |
+| `/contact` | Téléphone, préparation du message, adresse, horaires et itinéraire |
 
-### Règle absolue
+La boutique ouvre automatiquement un message WhatsApp prérempli après validation du récapitulatif. La cliente effectue l’envoi. Le mode par défaut `whatsapp` fonctionne sans stockage serveur. Les modes `demo` et `fermee` sont exclus de l’indexation. Le mode `ouverte` nécessite un serveur avec stockage SQLite persistant et une clé de gestion privée.
 
-> **Le noir (#000) est proscrit. Aucune zone sombre.**
+## Publication
 
-### Polices
+Depuis le 30 décembre 2026, la configuration du site emploie le domaine principal avec `www`. Vercel publie la branche `main`. Vérifier l’état du déploiement puis contrôler sur le domaine public la page d’accueil, les liens de campagne, les prix et la destination WhatsApp sans envoyer de commande.
 
-- **Display** — Playfair Display (serif, éditorial)
-- **Interface** — Inter (sans-serif, navigation, body)
+Le formulaire de rendez-vous prépare un brouillon dans le navigateur. La personne peut le modifier puis ouvrir WhatsApp ou sa messagerie, où elle confirme elle-même l’envoi. L’institut confirme ensuite le créneau. La carte Google Maps se charge uniquement sur demande.
 
-## 📁 Structure du projet
+## Actualiser le contenu
 
-```
-cynthia/
-├── app/
-│   ├── globals.css          # Design tokens + utilities
-│   ├── layout.tsx           # Root layout (fonts, metadata, JSON-LD)
-│   ├── page.tsx             # Home — sections dynamiques
-│   ├── not-found.tsx        # Page 404
-│   ├── a-propos/page.tsx    # À propos
-│   ├── contact/page.tsx     # Contact
-│   └── prestation/page.tsx  # Prestations
-├── components/
-│   ├── ui/                  # Primitives réutilisables
-│   │   ├── Button.tsx
-│   │   ├── Filaments.tsx
-│   │   ├── Reveal.tsx
-│   │   ├── SectionHeading.tsx
-│   │   ├── Stars.tsx
-│   │   └── WhatsAppIcon.tsx
-│   ├── Navbar.tsx
-│   ├── Hero.tsx
-│   ├── Loader.tsx           # Splash screen SVG animé
-│   ├── FeaturedTreatments.tsx
-│   ├── SkinConcerns.tsx
-│   ├── Transformation.tsx
-│   ├── Expertise.tsx
-│   ├── Testimonials.tsx
-│   ├── Explore.tsx
-│   ├── FAQ.tsx
-│   └── Footer.tsx
-├── lib/
-│   ├── site.ts              # Config & contenu
-│   └── utils.ts             # cn() utility
-└── public/
-    └── assets/images/       # Images du site
-```
+- [Produits de la boutique](lib/boutique/products.ts) regroupe les fiches. Conserver les identifiants et les adresses déjà diffusés. [Lentilles](lib/boutique/lenses.ts) contient les tarifs, teintes, visuels et modalités de remise.
 
-## 🌍 Pages
+- [Coordonnées et horaires](lib/site.ts) alimente la navigation, les contacts, les liens WhatsApp et la fiche structurée de l’institut. Le domaine sert aussi aux URL canoniques, à `robots.txt` et au plan du site.
+- [Catalogue](lib/treatments.ts) regroupe les descriptions, les ancres, les visuels et les prix de départ en FCFA. Laisser `from` vide pour un tarif sur demande. Conserver les ancres des liens déjà partagés.
+- [Questions fréquentes](lib/questions.ts) fournit les réponses visibles et leurs équivalents en JSON-LD. La réponse sur les prix reprend les valeurs du catalogue.
+- [Métadonnées](lib/seo.ts) et [données structurées](components/PageSchema.tsx) décrivent l’institut, chaque page et son fil d’Ariane. La page des soins construit le catalogue d’offres à partir des prestations affichées.
+- [Styles globaux](app/globals.css) regroupe les couleurs, les règles typographiques et les animations. Conserver les fonds ivoire ou crème, le bleu royal, les accents dorés et la prise en charge de la réduction des mouvements.
 
-| Route | Description |
-|---|---|
-| `/` | Accueil — Hero, soins, expertise, témoignages, FAQ |
-| `/prestation` | Catalogue de prestations |
-| `/a-propos` | Histoire & expertise |
-| `*` | Page 404 avec animation 404 dorée |
-
-## 📄 Licence
-
-Projet privé — Cynthia Cosmétique. Tous droits réservés.
-
----
-
-<div align="center">
-
-Développé avec passion pour **Cynthia Cosmétique**
-
-</div>
+Cynthia Cosmétique · Tous droits réservés.

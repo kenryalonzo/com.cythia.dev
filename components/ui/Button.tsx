@@ -1,112 +1,106 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { LazyMotion, MotionConfig, type MotionProps } from "framer-motion";
+import * as m from "framer-motion/m";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "gold" | "outline-gold" | "royal" | "ghost";
-type Size = "md" | "lg";
+const MotionLink = m.create(Link);
+const motionFeatures = () =>
+	import("./motionFeatures").then((mod) => mod.default);
 
-type CommonProps = {
+export function MotionProvider({ children }: { children: ReactNode }) {
+	return (
+		<MotionConfig reducedMotion="user">
+			<LazyMotion features={motionFeatures}>{children}</LazyMotion>
+		</MotionConfig>
+	);
+}
+
+const interaction = {
+	whileHover: { scale: 1.03 },
+	whileTap: { scale: 0.98 },
+	transition: { type: "spring", stiffness: 400, damping: 22 },
+} satisfies MotionProps;
+
+const variants = {
+	gold: "bg-gold text-royal hover:bg-gold-warm",
+	"outline-gold": "border border-gold-deep text-royal hover:bg-gold-soft",
+	royal: "bg-royal text-ivory hover:bg-royal-light",
+	ghost: "text-royal hover:text-royal-light",
+};
+
+type Props = {
 	children: ReactNode;
-	variant?: Variant;
-	size?: Size;
+	variant?: keyof typeof variants;
+	size?: "md" | "lg";
 	className?: string;
 	icon?: ReactNode;
-};
+} & (
+	| { href: string; external?: boolean }
+	| { href?: undefined; type?: "submit" | "button"; onClick?: () => void }
+);
 
-type ButtonAsLink = CommonProps & {
-	href: string;
-	external?: boolean;
-};
-
-type ButtonAsButton = CommonProps & {
-	href?: undefined;
-	onClick?: () => void;
-	type?: "button" | "submit";
-};
-
-/**
- * Button — luxury pill CTA.
- *  - gold        : plein doré, texte bleu royal (CTA principal)
- *  - outline-gold: contour doré, fond transparent
- *  - royal       : plein bleu royal, texte ivoire
- *  - ghost       : texte seul, doré au hover
- */
-export function Button(props: ButtonAsLink | ButtonAsButton) {
+export function Button(props: Props) {
 	const { children, variant = "gold", size = "md", className, icon } = props;
-
-	const base = cn(
-		"group/cta relative inline-flex items-center justify-center gap-2.5",
-		"rounded-full font-sans font-semibold uppercase tracking-[0.06em]",
-		"transition-colors duration-300 will-change-transform",
-		"focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep focus-visible:ring-offset-2 focus-visible:ring-offset-ivory",
+	const classes = cn(
+		"group/cta inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 rounded-full text-center font-sans text-xs leading-snug font-semibold uppercase tracking-[0.06em] transition-colors duration-300 ease-luxe",
+		size === "lg" ? "min-h-14 px-7 py-4 sm:px-8" : "px-6 py-3",
+		variants[variant],
+		className,
 	);
-
-	const sizes: Record<Size, string> = {
-		md: "px-6 py-3 text-xs",
-		lg: "px-8 py-4 text-sm",
-	};
-
-	const variants: Record<Variant, string> = {
-		gold: "bg-gold text-royal hover:bg-gold-warm",
-		"outline-gold":
-			"border border-gold-deep/50 text-royal bg-transparent hover:bg-gold-soft",
-		royal: "bg-royal text-ivory hover:bg-royal-light",
-		ghost: "text-royal hover:text-gold-deep bg-transparent px-2",
-	};
-
 	const content = (
-		<span className="relative z-10 inline-flex items-center gap-2.5">
+		<>
 			{children}
-			{icon ? (
-				<span className="inline-flex h-4 w-4 items-center">{icon}</span>
-			) : null}
-		</span>
+			{icon && (
+				<span
+					aria-hidden="true"
+					className="shrink-0 transition-transform duration-500 ease-luxe group-hover/cta:translate-x-0.5"
+				>
+					{icon}
+				</span>
+			)}
+		</>
 	);
-
-	const motionProps = {
-		whileHover: { scale: 1.08, y: -2 },
-		whileTap: { scale: 0.95 },
-		transition: { type: "spring" as const, stiffness: 500, damping: 18 },
-	};
-
-	if (props.href !== undefined) {
-		const isExternal = "external" in props && props.external;
-		if (isExternal) {
-			return (
-				<motion.a
-					href={props.href}
-					target="_blank"
-					rel="noopener noreferrer"
-					className={cn(base, sizes[size], variants[variant], className)}
-					{...motionProps}
-				>
-					{content}
-				</motion.a>
-			);
-		}
+	if (props.href === undefined)
 		return (
-			<motion.div {...motionProps} className="inline-flex">
-				<Link
-					href={props.href}
-					className={cn(base, sizes[size], variants[variant], className)}
-				>
-					{content}
-				</Link>
-			</motion.div>
+			<m.button
+				type={props.type ?? "button"}
+				onClick={props.onClick}
+				className={classes}
+				{...interaction}
+			>
+				{content}
+			</m.button>
 		);
-	}
-
+	if (props.external)
+		return (
+			<m.a
+				href={props.href}
+				target="_blank"
+				rel="noopener noreferrer"
+				className={classes}
+				{...interaction}
+			>
+				{content}
+				<span className="sr-only"> (nouvel onglet)</span>
+			</m.a>
+		);
+	if (props.href.startsWith("#"))
+		return (
+			<m.a href={props.href} className={classes} {...interaction}>
+				{content}
+			</m.a>
+		);
 	return (
-		<motion.button
-			type={props.type ?? "button"}
-			onClick={props.onClick}
-			className={cn(base, sizes[size], variants[variant], className)}
-			{...motionProps}
+		<MotionLink
+			href={props.href}
+			prefetch={false}
+			className={classes}
+			{...interaction}
 		>
 			{content}
-		</motion.button>
+		</MotionLink>
 	);
 }

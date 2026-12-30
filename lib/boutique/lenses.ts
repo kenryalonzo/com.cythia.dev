@@ -1,0 +1,93 @@
+import type { Product } from "./model";
+
+const visuals = {
+	mobile: "/assets/boutique/lentilles-portrait-mobile.avif",
+	portrait: "/assets/boutique/lentilles-portrait-douala.webp",
+	simple: "/assets/boutique/duo-lentilles-miel-jade.webp",
+	kit: "/assets/boutique/freshlook-colorblends-coffret.webp",
+} as const;
+
+// Les noms commerciaux suivent le nuancier. La couleur affichée est indicative.
+export const lenses = {
+	id: "CC-LEN-001",
+	slug: "lentilles",
+	presentation: "colorblends",
+	brand: "FreshLook",
+	image: visuals.portrait,
+	visuals,
+	metaTitle: "Lentilles de couleur FreshLook à Douala",
+	version: "colorblends-2026-12-30",
+	name: "Lentilles de couleur FreshLook ColorBlends",
+	description:
+		"Douze teintes à découvrir chez Cynthia Cosmétique à Makepe, Douala. Lentilles seules ou en kit complet. Stock vérifié par WhatsApp ou téléphone.",
+	formats: [
+		{
+			id: "simple",
+			title: "Lentilles seules",
+			unit: "1 paire",
+			duo: "2 paires",
+			price: 3000,
+			duoPrice: 5000,
+		},
+		{
+			id: "kit",
+			title: "Kit complet",
+			unit: "1 kit",
+			duo: "2 kits",
+			price: 6500,
+			duoPrice: 12000,
+		},
+	],
+	shades: [
+		{ id: "honey", label: "Honey", color: "text-iris-honey" },
+		{ id: "brown", label: "Brown", color: "text-iris-brown" },
+		{ id: "pure-hazel", label: "Pure Hazel", color: "text-iris-hazel" },
+		{ id: "green", label: "Green", color: "text-iris-green" },
+		{
+			id: "gemstone-green",
+			label: "Gemstone Green",
+			color: "text-iris-gemstone",
+		},
+		{ id: "turquoise", label: "Turquoise", color: "text-iris-turquoise" },
+		{ id: "gray", label: "Gray", color: "text-iris-gray" },
+		{
+			id: "sterling-gray",
+			label: "Sterling Gray",
+			color: "text-iris-sterling",
+		},
+		{ id: "blue", label: "Blue", color: "text-iris-blue" },
+		{
+			id: "brilliant-blue",
+			label: "Brilliant Blue",
+			color: "text-iris-brilliant",
+		},
+		{
+			id: "true-sapphire",
+			label: "True Sapphire",
+			color: "text-iris-sapphire",
+		},
+		{ id: "amethyst", label: "Amethyst", color: "text-iris-amethyst" },
+	],
+	fulfilment: [
+		{
+			id: "douala",
+			title: "Livraison à Douala",
+			fee: 1000,
+			estimated: true,
+			addressRequired: true,
+			info: "Livraison prévue au plus tard le lendemain, le lundi si vous commandez le samedi. Frais et délai à confirmer.",
+			payment: "Paiement à la livraison",
+		},
+		{
+			id: "retrait",
+			title: "Retrait à l’institut",
+			fee: 0,
+			estimated: false,
+			addressRequired: false,
+			info: "Retrait à Makepe, Cour Suprême (Domino Market), après confirmation de votre créneau.",
+			payment: "Paiement au retrait",
+		},
+	],
+	followUp:
+		"Cynthia vous recontactera sur WhatsApp ou par téléphone pour vérifier le stock et confirmer votre commande.",
+} as const satisfies Product;

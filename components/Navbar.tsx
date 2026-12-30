@@ -1,151 +1,173 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Phone, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { Brand } from "@/components/ui/Brand";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { navLinks, waLink } from "@/lib/site";
+import { navLinks, productPath, site, waLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const SCROLL_THRESHOLD = 50;
-
 export function Navbar() {
+	const pathname = usePathname();
+	const boutique = pathname.startsWith("/produits/");
+	function active(href: string) {
+		return href === productPath ? boutique : pathname === href;
+	}
 	const [scrolled, setScrolled] = useState(false);
 	const [open, setOpen] = useState(false);
-
+	const menu = useRef<HTMLDialogElement>(null);
 	useEffect(() => {
-		const onScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
-		onScroll();
-		window.addEventListener("scroll", onScroll, { passive: true });
-		return () => window.removeEventListener("scroll", onScroll);
+		const update = () => setScrolled(window.scrollY > 24);
+		const media = window.matchMedia("(min-width: 64rem)");
+		const close = () => menu.current?.close();
+		update();
+		window.addEventListener("scroll", update, { passive: true });
+		media.addEventListener("change", close);
+		return () => {
+			window.removeEventListener("scroll", update);
+			media.removeEventListener("change", close);
+		};
 	}, []);
 
-	// Lock body scroll when mobile menu is open
-	useEffect(() => {
-		document.body.style.overflow = open ? "hidden" : "";
-		return () => {
-			document.body.style.overflow = "";
-		};
-	}, [open]);
-
 	return (
-		<motion.header
-			initial={{ y: -80, opacity: 0 }}
-			animate={{ y: 0, opacity: 1 }}
-			transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+		<header
 			className={cn(
-				"fixed inset-x-0 top-0 z-50 transition-all duration-500",
+				"fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-500 ease-luxe",
 				scrolled
-					? "border-b border-slate-line/60 bg-ivory/90 backdrop-blur-xl shadow-soft"
-					: "border-b border-transparent bg-transparent",
+					? "border-royal/10 bg-ivory/95 backdrop-blur-lg"
+					: "border-transparent bg-transparent",
 			)}
 		>
-			<nav className="container-luxe flex items-center justify-between gap-4 py-1 sm:py-1.5">
-				{/* Logo */}
-				<a
-					href="/"
-					className="relative z-10 flex shrink-0 items-center"
-					aria-label="Cynthia Cosmétique — accueil"
-				>
-					<img
-						src="/cynthia-logo.svg"
-						alt="Cynthia Cosmétique"
-						width={56}
-						height={56}
-						className="h-12 w-12 sm:h-14 sm:w-14"
-					/>
-				</a>
-
-				{/* Centered menu (desktop) */}
-				<ul className="hidden items-center gap-1 lg:flex">
+			<nav
+				aria-label="Navigation principale"
+				className={cn(
+					"container-luxe flex items-center justify-between gap-3 transition-[height] duration-500 ease-luxe lg:grid lg:grid-cols-[1fr_auto_1fr]",
+					scrolled ? "h-16 lg:h-20" : "h-19 lg:h-25",
+				)}
+			>
+				<Brand
+					className={cn(
+						"transition-[width] duration-500 ease-luxe",
+						scrolled ? "w-20 lg:w-24" : "w-22 lg:w-29",
+					)}
+				/>
+				<ul className="hidden items-center gap-9 lg:flex xl:gap-12">
 					{navLinks.map((link) => (
 						<li key={link.href}>
-							<a
+							<Link
+								prefetch={false}
 								href={link.href}
-								className={cn(
-									"group relative px-4 py-2 text-sm font-medium uppercase tracking-[0.08em] transition-colors",
-									"text-royal/80 hover:text-royal",
-								)}
+								aria-current={active(link.href) ? "page" : undefined}
+								className="group relative flex min-h-11 items-center text-[0.78rem] font-medium uppercase tracking-[0.08em] text-royal"
 							>
 								{link.label}
-								<span className="absolute inset-x-4 -bottom-0.5 h-px origin-left scale-x-0 bg-gold-deep transition-transform duration-300 group-hover:scale-x-100" />
-							</a>
+								<span className="absolute inset-x-0 bottom-1 h-px origin-left scale-x-0 bg-gold-deep transition-transform duration-500 ease-luxe group-hover:scale-x-100 group-aria-[current=page]:scale-x-100" />
+							</Link>
 						</li>
 					))}
 				</ul>
-
-				{/* Right — CTA desktop uniquement (même breakpoint que les nav links) */}
-				<div className="flex items-center gap-3">
-					<Button
-						href={waLink()}
-						external
-						size="md"
-						className="hidden animate-pulse-glow shadow-gold lg:inline-flex"
-						icon={<WhatsAppIcon className="h-4 w-4" />}
-					>
-						Réserver
-					</Button>
-
-					{/* Mobile toggle */}
+				<div className="flex items-center gap-2 lg:justify-self-end">
+					{boutique ? (
+						<a
+							href={`tel:${site.phoneRaw}`}
+							className="inline-flex min-h-11 items-center gap-2 rounded-full border border-royal/50 px-4 text-[0.68rem] font-semibold uppercase tracking-[0.06em] text-royal hover:bg-cream sm:px-6 sm:text-xs"
+						>
+							<Phone aria-hidden="true" size={16} /> Appeler
+							<span className="sr-only"> l’institut</span>
+						</a>
+					) : (
+						<Button
+							href={waLink()}
+							external
+							variant="ghost"
+							className="gap-2 border border-royal/60 px-4 text-[0.68rem] hover:border-royal hover:bg-royal hover:text-ivory sm:px-6 sm:text-xs lg:min-h-12"
+						>
+							<WhatsAppIcon className="size-5" /> Réserver
+							<span className="sr-only">sur WhatsApp</span>
+						</Button>
+					)}
 					<button
 						type="button"
-						onClick={() => setOpen((v) => !v)}
-						className={cn(
-							"inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors lg:hidden",
-							"border border-slate-line/60 text-royal hover:bg-cream",
-							scrolled ? "bg-ivory" : "bg-ivory/70 backdrop-blur",
-						)}
-						aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+						className="requires-script flex size-11 cursor-pointer flex-col items-center justify-center gap-1.5 text-royal lg:hidden"
 						aria-expanded={open}
+						aria-controls="navigation-mobile"
+						aria-haspopup="dialog"
+						aria-label="Ouvrir le menu"
+						onClick={() => {
+							menu.current?.showModal();
+							setOpen(true);
+						}}
 					>
-						{open ? <X size={20} /> : <Menu size={20} />}
+						<span className="h-px w-6 bg-current" />
+						<span className="h-px w-6 bg-current" />
 					</button>
 				</div>
-			</nav>
-
-			{/* Mobile menu */}
-			<AnimatePresence>
-				{open ? (
-					<motion.div
-						initial={{ opacity: 0, height: 0 }}
-						animate={{ opacity: 1, height: "auto" }}
-						exit={{ opacity: 0, height: 0 }}
-						transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-						className="overflow-hidden border-t border-slate-line/50 bg-ivory/95 backdrop-blur-xl lg:hidden"
+				<noscript>
+					<a
+						href="#navigation-pied"
+						className="p-2 text-sm text-royal lg:hidden"
 					>
-						<ul className="container-luxe flex flex-col gap-1 py-6">
-							{navLinks.map((link, i) => (
-								<motion.li
-									key={link.href}
-									initial={{ opacity: 0, x: -16 }}
-									animate={{ opacity: 1, x: 0 }}
-									transition={{ delay: 0.05 * i }}
+						Menu
+					</a>
+				</noscript>
+			</nav>
+			<dialog
+				id="navigation-mobile"
+				ref={menu}
+				onClose={() => setOpen(false)}
+				aria-label="Menu de navigation"
+				className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none bg-cream text-royal backdrop:bg-cream"
+			>
+				<div className="container-luxe flex min-h-full flex-col">
+					<div className="flex h-19 items-center justify-between">
+						<span className="eyebrow">Cynthia Cosmétique</span>
+						<button
+							type="button"
+							aria-label="Fermer le menu"
+							className="grid size-11 cursor-pointer place-items-center"
+							onClick={() => menu.current?.close()}
+						>
+							<X strokeWidth={1.4} />
+						</button>
+					</div>
+					<nav aria-label="Menu mobile" className="my-auto py-10">
+						{navLinks.map((link, i) => (
+							<Link
+								key={link.href}
+								href={link.href}
+								prefetch={false}
+								aria-current={active(link.href) ? "page" : undefined}
+								onClick={() => menu.current?.close()}
+								className="flex items-center gap-5 border-b border-gold-deep/35 py-5 font-display text-4xl aria-[current=page]:italic sm:text-5xl"
+							>
+								<span
+									aria-hidden="true"
+									className="font-sans text-xs text-bronze not-italic"
 								>
-									<a
-										href={link.href}
-										onClick={() => setOpen(false)}
-										className="block rounded-xl px-4 py-3 text-base font-medium uppercase tracking-[0.08em] text-royal/85 transition-colors hover:bg-cream hover:text-royal"
-									>
-										{link.label}
-									</a>
-								</motion.li>
-							))}
-							<li className="mt-3 px-1">
-								<Button
-									href={waLink()}
-									external
-									size="lg"
-									className="w-full animate-pulse-glow shadow-gold"
-									icon={<WhatsAppIcon className="h-4 w-4" />}
-								>
-									Réserver via WhatsApp
-								</Button>
-							</li>
-						</ul>
-					</motion.div>
-				) : null}
-			</AnimatePresence>
-		</motion.header>
+									0{i + 1}
+								</span>
+								{link.label}
+							</Link>
+						))}
+					</nav>
+					<div className="pb-10">
+						<Button
+							href={waLink()}
+							external
+							size="lg"
+							icon={<WhatsAppIcon className="size-5" />}
+						>
+							Réserver sur WhatsApp
+						</Button>
+						<p className="mt-5 text-sm text-slate-ink">
+							{site.address}, {site.city}
+						</p>
+					</div>
+				</div>
+			</dialog>
+		</header>
 	);
 }
